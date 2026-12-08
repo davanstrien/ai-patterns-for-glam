@@ -29,6 +29,7 @@ import json
 from pathlib import Path
 import re
 import sys
+import urllib.parse
 import yaml
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -223,39 +224,104 @@ TASK_SVGS: dict[str, str] = {
 
 
 REPO_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*/[A-Za-z0-9][A-Za-z0-9._-]*$")
+SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+UNSAFE_QMD_RE = re.compile(r"```|\{\{<|:::|<[a-zA-Z/!]")
+
+
+def _check_safe_text(value: object, ctx: str, *, single_line: bool = False, no_brackets: bool = False) -> str:
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError(f"{ctx} must be a non-empty string.")
+    if single_line and ("\n" in value or "\r" in value):
+        raise ValueError(f"{ctx} must be a single line.")
+    if UNSAFE_QMD_RE.search(value):
+        raise ValueError(f"{ctx} contains disallowed Markdown/Quarto/HTML syntax: {value!r}")
+    if no_brackets and ("[" in value or "]" in value):
+        raise ValueError(f"{ctx} must not contain '[' or ']': {value!r}")
+    return value
+
+
+def _check_safe_https_url(value: object, ctx: str) -> str:
+    if not isinstance(value, str):
+        raise ValueError(f"{ctx} must be a string.")
+    url = value.strip()
+    if any(ch in url for ch in (" ", "\t", "\n", "\r", "(", ")", "<", ">", '"', "'", "`")):
+        raise ValueError(f"{ctx} contains disallowed URL characters: {url!r}")
+    parsed = urllib.parse.urlparse(url)
+    if parsed.scheme != "https" or not parsed.netloc:
+        raise ValueError(f"{ctx} must be a valid https:// URL (got {url!r})")
+    return url
 
 
 def validate(data: dict) -> None:
     if not isinstance(data, dict) or "tasks" not in data or not isinstance(data["tasks"], list):
         raise ValueError("Top-level YAML must contain a 'tasks' list.")
+    if "last_reviewed" in data and data["last_reviewed"] is not None:
+        lr = str(data["last_reviewed"]).strip()
+        if not DATE_RE.match(lr):
+            raise ValueError(f"Top-level last_reviewed must be YYYY-MM-DD (got {lr!r})")
     seen_ids: set[str] = set()
     for idx, task in enumerate(data["tasks"], 1):
+        if not isinstance(task, dict):
+            raise ValueError(f"Task #{idx} must be a mapping.")
         for field in REQUIRED_TASK_FIELDS:
             if field not in task or task[field] in (None, "", []):
                 raise ValueError(f"Task #{idx} ({task.get('id', '?')}) missing required field: {field}")
-        tid = str(task["id"])
+        tid = str(task["id"]).strip()
+        if not SLUG_RE.match(tid):
+            raise ValueError(f"Task #{idx} invalid id slug: {tid!r}")
         if tid in seen_ids:
             raise ValueError(f"Duplicate task id: {tid}")
         seen_ids.add(tid)
+        _check_safe_text(task["title"], f"Task '{tid}' title", single_line=True)
+        _check_safe_text(task["modality"], f"Task '{tid}' modality", single_line=True)
+        _check_safe_text(task["summary"], f"Task '{tid}' summary")
+        _check_safe_text(task["watch_outs"], f"Task '{tid}' watch_outs")
+        _check_safe_text(task["agent_training_hint"], f"Task '{tid}' agent_training_hint")
         for list_field in ("hf_task_slugs", "glam_use_cases", "recommended_models"):
             if not isinstance(task[list_field], list):
                 raise ValueError(f"Task '{tid}' field '{list_field}' must be a list.")
+        for sidx, slug in enumerate(task["hf_task_slugs"], 1):
+            if not isinstance(slug, str) or not SLUG_RE.match(slug.strip()):
+                raise ValueError(f"Task '{tid}' hf_task_slugs #{sidx} invalid slug: {slug!r}")
+        for uidx, uc in enumerate(task["glam_use_cases"], 1):
+            _check_safe_text(uc, f"Task '{tid}' glam_use_cases #{uidx}", single_line=True)
         for midx, model in enumerate(task["recommended_models"], 1):
+            if not isinstance(model, dict):
+                raise ValueError(f"Task '{tid}' model #{midx} must be a mapping.")
             for mfield in REQUIRED_MODEL_FIELDS:
                 if mfield not in model or not str(model[mfield]).strip():
                     raise ValueError(f"Task '{tid}' model #{midx} missing required field: {mfield}")
             repo_id = str(model["repo_id"]).strip()
             if not REPO_ID_RE.match(repo_id):
                 raise ValueError(f"Task '{tid}' model #{midx} invalid repo_id: {repo_id!r}")
-        for ridx, res in enumerate(task.get("glam_resources") or [], 1):
-            url = str(res.get("url", "")).strip()
-            if not url.startswith("https://"):
-                raise ValueError(f"Task '{tid}' resource #{ridx} url must start with https:// (got {url!r})")
+            _check_safe_text(str(model["size"]), f"Task '{tid}' model #{midx} size", single_line=True)
+            _check_safe_text(str(model["license"]), f"Task '{tid}' model #{midx} license", single_line=True)
+            _check_safe_text(str(model["why"]), f"Task '{tid}' model #{midx} why", single_line=True)
+            vdate = str(model["verified_date"]).strip()
+            if not DATE_RE.match(vdate):
+                raise ValueError(f"Task '{tid}' model #{midx} verified_date must be YYYY-MM-DD (got {vdate!r})")
+        resources = task.get("glam_resources")
+        if resources is not None and not isinstance(resources, list):
+            raise ValueError(f"Task '{tid}' glam_resources must be a list.")
+        for ridx, res in enumerate(resources or [], 1):
+            if not isinstance(res, dict):
+                raise ValueError(f"Task '{tid}' resource #{ridx} must be a mapping.")
+            _check_safe_text(res.get("label"), f"Task '{tid}' resource #{ridx} label", single_line=True, no_brackets=True)
+            _check_safe_https_url(res.get("url"), f"Task '{tid}' resource #{ridx} url")
         ch = task.get("book_chapter")
-        if ch:
-            ch_path = (REPO_ROOT / "tasks" / ch["path"]).resolve()
+        if ch is not None:
+            if not isinstance(ch, dict):
+                raise ValueError(f"Task '{tid}' book_chapter must be a mapping.")
+            _check_safe_text(ch.get("label"), f"Task '{tid}' book_chapter label", single_line=True, no_brackets=True)
+            raw_path = ch.get("path")
+            if not isinstance(raw_path, str) or not raw_path.strip():
+                raise ValueError(f"Task '{tid}' book_chapter missing path.")
+            ch_path = (REPO_ROOT / "tasks" / raw_path).resolve()
+            if not ch_path.is_relative_to(REPO_ROOT.resolve()) or ch_path.suffix != ".qmd":
+                raise ValueError(f"Task '{tid}' book_chapter path must resolve to a .qmd inside repo: {raw_path!r}")
             if not ch_path.exists():
-                raise ValueError(f"Task '{tid}' book_chapter path not found: {ch['path']} ({ch_path})")
+                raise ValueError(f"Task '{tid}' book_chapter path not found: {raw_path} ({ch_path})")
         if tid not in TASK_SVGS:
             print(f"WARNING: Task '{tid}' has no inline SVG in TASK_SVGS; rendering empty visual.", file=sys.stderr)
 
@@ -791,6 +857,7 @@ def build_explorer_block(data: dict) -> str:
 
   /* Keep clean Markdown tables for PDF/print and search indexing; show interactive UI on screen */
   .glam-print-only {{ display: none; }}
+  .glam-print-only.is-revealed {{ display: block; margin-top: 2rem; }}
   @media print {{
     .glam-explorer, .glam-backdrop, .glam-drawer {{ display: none !important; }}
     .glam-print-only {{ display: block !important; }}
@@ -798,8 +865,8 @@ def build_explorer_block(data: dict) -> str:
 </style>
 <noscript>
   <style>
+    .glam-explorer, .glam-backdrop, .glam-drawer {{ display: none !important; }}
     .glam-print-only {{ display: block !important; }}
-    .glam-controls, .glam-status, .glam-open-hint {{ display: none !important; }}
   </style>
 </noscript>
 
@@ -991,6 +1058,8 @@ def build_explorer_block(data: dict) -> str:
   }}
 
   function openDrawer(t, triggerEl, pushHash) {{
+    const printRef = document.querySelector(".glam-print-only");
+    if (printRef) printRef.classList.remove("is-revealed");
     const wasOpen = Boolean(activeTaskId);
     activeTaskId = t.id;
     if (!wasOpen) {{
@@ -1077,7 +1146,7 @@ def build_explorer_block(data: dict) -> str:
     closeBtn.focus();
   }}
 
-  function closeDrawer(updateHash) {{
+  function closeDrawer(updateHash, restoreFocus = true) {{
     if (!activeTaskId) return;
     const closedId = activeTaskId;
     activeTaskId = null;
@@ -1090,21 +1159,58 @@ def build_explorer_block(data: dict) -> str:
     if (updateHash && window.location.hash) {{
       history.pushState(null, "", window.location.pathname + window.location.search);
     }}
-    const fallbackCard = gridEl.querySelector(`[data-task-id="${{CSS.escape(closedId)}}"]`);
-    const target = (lastTriggerEl && document.contains(lastTriggerEl)) ? lastTriggerEl : fallbackCard;
-    if (target && typeof target.focus === "function") {{
-      target.focus();
+    if (restoreFocus) {{
+      const fallbackCard = gridEl.querySelector(`[data-task-id="${{CSS.escape(closedId)}}"]`);
+      const target = (lastTriggerEl && document.contains(lastTriggerEl)) ? lastTriggerEl : fallbackCard;
+      if (target && typeof target.focus === "function") {{
+        target.focus();
+      }}
     }}
     lastTriggerEl = null;
   }}
 
   function syncFromHash() {{
-    const id = window.location.hash.replace(/^#/, "");
+    let id = window.location.hash.replace(/^#/, "");
+    try {{ id = decodeURIComponent(id); }} catch {{}}
+    const printRef = document.querySelector(".glam-print-only");
     const found = DATA.tasks.find((t) => t.id === id);
     if (found) {{
-      const card = gridEl.querySelector(`[data-task-id="${{CSS.escape(found.id)}}"]`);
-      openDrawer(found, card, false);
-    }} else if (activeTaskId) {{
+      if (printRef) printRef.classList.remove("is-revealed");
+      if (activeTaskId !== found.id) {{
+        const card = gridEl.querySelector(`[data-task-id="${{CSS.escape(found.id)}}"]`);
+        openDrawer(found, card, false);
+      }}
+      return;
+    }}
+    if (id && printRef) {{
+      const target = document.getElementById(id);
+      if (target && printRef.contains(target)) {{
+        let sectionTask = null;
+        for (let el = target; el && el !== printRef; el = el.parentElement) {{
+          if (el.id) {{
+            sectionTask = DATA.tasks.find((t) => t.id === el.id);
+            if (sectionTask) break;
+          }}
+        }}
+        if (sectionTask) {{
+          printRef.classList.remove("is-revealed");
+          if (activeTaskId !== sectionTask.id) {{
+            const card = gridEl.querySelector(`[data-task-id="${{CSS.escape(sectionTask.id)}}"]`);
+            openDrawer(sectionTask, card, false);
+          }}
+          return;
+        }}
+        if (activeTaskId) closeDrawer(false, false);
+        printRef.classList.add("is-revealed");
+        if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+        target.focus({{ preventScroll: true }});
+        const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        target.scrollIntoView({{ behavior: reducedMotion ? "auto" : "smooth", block: "start" }});
+        return;
+      }}
+    }}
+    if (printRef) printRef.classList.remove("is-revealed");
+    if (activeTaskId) {{
       closeDrawer(false);
     }}
   }}
@@ -1161,7 +1267,11 @@ def build_explorer_block(data: dict) -> str:
 
   initPills();
   renderGrid();
-  syncFromHash();
+  if (document.readyState === "loading") {{
+    document.addEventListener("DOMContentLoaded", syncFromHash, {{ once: true }});
+  }} else {{
+    syncFromHash();
+  }}
 }})();
 </script>
 ```"""
@@ -1282,10 +1392,14 @@ def main() -> int:
     parser.add_argument("--input", type=Path, default=DEFAULT_YAML, help="Input YAML catalogue")
     parser.add_argument("--output", type=Path, default=DEFAULT_QMD, help="Output Quarto .qmd file")
     parser.add_argument("--check", action="store_true", help="Exit non-zero if output is out of date")
+    parser.add_argument("--validate-only", action="store_true", help="Validate YAML schema without writing output")
     args = parser.parse_args()
 
     data = yaml.safe_load(args.input.read_text(encoding="utf-8"))
     validate(data)
+    if args.validate_only:
+        print(f"OK: {args.input} passed validation ({len(data['tasks'])} tasks)")
+        return 0
     rendered = render_qmd(data)
 
     if args.check:

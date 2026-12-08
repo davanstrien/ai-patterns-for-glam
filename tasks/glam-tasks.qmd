@@ -453,6 +453,7 @@ This chapter adapts the [Hugging Face Tasks](https://huggingface.co/tasks) taxon
 
   /* Keep clean Markdown tables for PDF/print and search indexing; show interactive UI on screen */
   .glam-print-only { display: none; }
+  .glam-print-only.is-revealed { display: block; margin-top: 2rem; }
   @media print {
     .glam-explorer, .glam-backdrop, .glam-drawer { display: none !important; }
     .glam-print-only { display: block !important; }
@@ -460,8 +461,8 @@ This chapter adapts the [Hugging Face Tasks](https://huggingface.co/tasks) taxon
 </style>
 <noscript>
   <style>
+    .glam-explorer, .glam-backdrop, .glam-drawer { display: none !important; }
     .glam-print-only { display: block !important; }
-    .glam-controls, .glam-status, .glam-open-hint { display: none !important; }
   </style>
 </noscript>
 
@@ -946,6 +947,8 @@ This chapter adapts the [Hugging Face Tasks](https://huggingface.co/tasks) taxon
   }
 
   function openDrawer(t, triggerEl, pushHash) {
+    const printRef = document.querySelector(".glam-print-only");
+    if (printRef) printRef.classList.remove("is-revealed");
     const wasOpen = Boolean(activeTaskId);
     activeTaskId = t.id;
     if (!wasOpen) {
@@ -1032,7 +1035,7 @@ This chapter adapts the [Hugging Face Tasks](https://huggingface.co/tasks) taxon
     closeBtn.focus();
   }
 
-  function closeDrawer(updateHash) {
+  function closeDrawer(updateHash, restoreFocus = true) {
     if (!activeTaskId) return;
     const closedId = activeTaskId;
     activeTaskId = null;
@@ -1045,21 +1048,58 @@ This chapter adapts the [Hugging Face Tasks](https://huggingface.co/tasks) taxon
     if (updateHash && window.location.hash) {
       history.pushState(null, "", window.location.pathname + window.location.search);
     }
-    const fallbackCard = gridEl.querySelector(`[data-task-id="${CSS.escape(closedId)}"]`);
-    const target = (lastTriggerEl && document.contains(lastTriggerEl)) ? lastTriggerEl : fallbackCard;
-    if (target && typeof target.focus === "function") {
-      target.focus();
+    if (restoreFocus) {
+      const fallbackCard = gridEl.querySelector(`[data-task-id="${CSS.escape(closedId)}"]`);
+      const target = (lastTriggerEl && document.contains(lastTriggerEl)) ? lastTriggerEl : fallbackCard;
+      if (target && typeof target.focus === "function") {
+        target.focus();
+      }
     }
     lastTriggerEl = null;
   }
 
   function syncFromHash() {
-    const id = window.location.hash.replace(/^#/, "");
+    let id = window.location.hash.replace(/^#/, "");
+    try { id = decodeURIComponent(id); } catch {}
+    const printRef = document.querySelector(".glam-print-only");
     const found = DATA.tasks.find((t) => t.id === id);
     if (found) {
-      const card = gridEl.querySelector(`[data-task-id="${CSS.escape(found.id)}"]`);
-      openDrawer(found, card, false);
-    } else if (activeTaskId) {
+      if (printRef) printRef.classList.remove("is-revealed");
+      if (activeTaskId !== found.id) {
+        const card = gridEl.querySelector(`[data-task-id="${CSS.escape(found.id)}"]`);
+        openDrawer(found, card, false);
+      }
+      return;
+    }
+    if (id && printRef) {
+      const target = document.getElementById(id);
+      if (target && printRef.contains(target)) {
+        let sectionTask = null;
+        for (let el = target; el && el !== printRef; el = el.parentElement) {
+          if (el.id) {
+            sectionTask = DATA.tasks.find((t) => t.id === el.id);
+            if (sectionTask) break;
+          }
+        }
+        if (sectionTask) {
+          printRef.classList.remove("is-revealed");
+          if (activeTaskId !== sectionTask.id) {
+            const card = gridEl.querySelector(`[data-task-id="${CSS.escape(sectionTask.id)}"]`);
+            openDrawer(sectionTask, card, false);
+          }
+          return;
+        }
+        if (activeTaskId) closeDrawer(false, false);
+        printRef.classList.add("is-revealed");
+        if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+        target.focus({ preventScroll: true });
+        const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        target.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+        return;
+      }
+    }
+    if (printRef) printRef.classList.remove("is-revealed");
+    if (activeTaskId) {
       closeDrawer(false);
     }
   }
@@ -1116,7 +1156,11 @@ This chapter adapts the [Hugging Face Tasks](https://huggingface.co/tasks) taxon
 
   initPills();
   renderGrid();
-  syncFromHash();
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", syncFromHash, { once: true });
+  } else {
+    syncFromHash();
+  }
 })();
 </script>
 ```
