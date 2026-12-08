@@ -33,6 +33,8 @@ book:
   repo-actions: [edit, issue]
   page-footer:
     center: "Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)"
+  sidebar:
+    collapse-level: 1
   chapters:
     - index.qmd
     - intro.qmd
@@ -40,6 +42,7 @@ book:
       chapters:
         - discovery/boring-ai.qmd
         - discovery/beyond-chatbots.qmd
+        - tasks/glam-tasks.qmd
 
     - part: "Extracting Information"
       chapters:
