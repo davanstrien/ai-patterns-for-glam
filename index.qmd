@@ -12,9 +12,17 @@ This book documents practical AI design patterns for information professionals �
 If you work with large collections of text, images, or records and want to use AI to extract, organize, or enrich that information — but don't have an ML engineering team — this book is for you. The examples come from {{< glossary GLAM >}} (Galleries, Libraries, Archives, and Museums) and specifically from work with the [National Library of Scotland](https://www.nls.uk/), but the patterns apply to any information-rich organisation working with collections at scale.
 
 
-### About the Author
+### Authors & Contributors
 
-Daniel van Strien is a Machine Learning Librarian at [Hugging Face](https://huggingface.co/), where he focuses on datasets and building bridges between machine learning and the cultural heritage sector. Before moving into ML, he worked as a librarian and digital curator at the [British Library](https://www.bl.uk/) and other institutions. This combination of library practice and machine learning informs the approach taken in this book: practical, sustainable, and grounded in the realities of working with collections at scale.
+**Daniel van Strien** is a Machine Learning Librarian at [Hugging Face](https://huggingface.co/), where he focuses on datasets and building bridges between machine learning and the cultural heritage sector. Before moving into ML, he worked as a librarian and digital curator at the [British Library](https://www.bl.uk/) and other institutions. This combination of library practice and machine learning informs the approach taken in this book: practical, sustainable, and grounded in the realities of working with collections at scale.
+
+**[William Thorne](https://github.com/wrmthorne)** (University of Sheffield / National Gallery) contributed the [Classical AI](patterns/classical-ai.qmd) chapter.
+
+Additional fixes and improvements have been contributed by [Stefan Schweter](https://github.com/stefan-it). Contributions — new patterns, examples, or corrections — are welcome via the [GitHub repository](https://github.com/davanstrien/ai-patterns-for-glam).
+
+### Download (PDF)
+
+An accessible, tagged PDF snapshot is available via GitHub Releases: [Download PDF (December 2026 snapshot)](https://github.com/davanstrien/ai-patterns-for-glam/releases/download/pdf-2026-12/AI-Design-Patterns-for-Information-Professionals.pdf). For the latest chapters and updates, read online at [danielvanstrien.xyz/ai-patterns-for-glam](https://danielvanstrien.xyz/ai-patterns-for-glam/).
 
 ### Licence
 
