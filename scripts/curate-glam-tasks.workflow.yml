@@ -1,6 +1,7 @@
 # Draft two-stage scheduled curation workflow — copy to
 # .github/workflows/curate-glam-tasks.yml once HF_TOKEN (fine-grained token
-# with Inference Providers permission) is configured in repository secrets.
+# with Inference Providers permission ONLY — zero repo/Hub write scopes) is
+# configured in repository secrets.
 #
 # Architecture & privilege split:
 #   Job 1 — curate (read-only, persist-credentials: false):
@@ -10,8 +11,9 @@
 #                              for editorial tone, field boundaries, and overclaims
 #     Uploads ONLY tasks/glam-tasks.yml + pr-body.md as a short-lived artifact.
 #   Job 2 — open-pr (trusted, write-enabled, no agent code):
-#     Downloads the YAML artifact, validates & regenerates tasks/glam-tasks.qmd
-#     using the repository's trusted build_tasks_qmd.py, and opens a draft PR.
+#     Validates artifact files, regenerates tasks/glam-tasks.qmd from scratch
+#     using the repository's trusted build_tasks_qmd.py (which blocks Quarto code
+#     fences, shortcodes, raw HTML, and invalid URLs/paths), and opens a draft PR.
 name: Curate GLAM Tasks Catalogue
 
 on:
@@ -87,10 +89,11 @@ jobs:
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          uv run scripts/build_tasks_qmd.py --check
+          uv run scripts/build_tasks_qmd.py --validate-only
+          rm -rf /tmp/curated-artifact
           mkdir -p /tmp/curated-artifact
           cp tasks/glam-tasks.yml /tmp/curated-artifact/glam-tasks.yml
-          if [ -s /tmp/pr-body.md ]; then
+          if [ -f /tmp/pr-body.md ] && [ ! -L /tmp/pr-body.md ] && [ -s /tmp/pr-body.md ]; then
             cp /tmp/pr-body.md /tmp/curated-artifact/pr-body.md
           else
             printf 'Automated monthly check of `tasks/glam-tasks.yml` against live Hugging Face Hub metadata. Review diff before merging.\n' > /tmp/curated-artifact/pr-body.md
@@ -102,7 +105,10 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: curated-catalogue
-          path: /tmp/curated-artifact
+          path: |
+            /tmp/curated-artifact/glam-tasks.yml
+            /tmp/curated-artifact/pr-body.md
+          if-no-files-found: error
           retention-days: 1
 
   open-pr:
@@ -131,11 +137,25 @@ jobs:
           name: curated-catalogue
           path: /tmp/curated-artifact
 
-      - name: Apply validated YAML & regenerate QMD from trusted generator
+      - name: Validate artifact, regenerate QMD & prepare PR body
         run: |
-          cp /tmp/curated-artifact/glam-tasks.yml tasks/glam-tasks.yml
+          YAML_FILE="/tmp/curated-artifact/glam-tasks.yml"
+          BODY_FILE="/tmp/curated-artifact/pr-body.md"
+          if [ ! -f "$YAML_FILE" ] || [ -L "$YAML_FILE" ] || [ "$(wc -c < "$YAML_FILE")" -gt 512000 ]; then
+            echo "Invalid or oversized glam-tasks.yml artifact." >&2
+            exit 1
+          fi
+          cp "$YAML_FILE" tasks/glam-tasks.yml
           uv run scripts/build_tasks_qmd.py
           uv run scripts/build_tasks_qmd.py --check
+          {
+            printf '> **Automated curation draft:** Summary below was drafted by the curation agent. Inspect the `tasks/glam-tasks.yml` and `tasks/glam-tasks.qmd` diffs directly before merging.\n\n'
+            if [ -f "$BODY_FILE" ] && [ ! -L "$BODY_FILE" ] && [ -s "$BODY_FILE" ] && [ "$(wc -c < "$BODY_FILE")" -le 40000 ]; then
+              cat "$BODY_FILE"
+            else
+              printf 'Automated monthly check of `tasks/glam-tasks.yml` against live Hugging Face Hub metadata.\n'
+            fi
+          } > /tmp/pr-body-final.md
 
       - name: Open draft PR
         env:
@@ -145,15 +165,16 @@ jobs:
             echo "No changes after regeneration; skipping PR."
             exit 0
           fi
-          BRANCH="curate/glam-tasks-$(date +%Y-%m-%d)-${{ github.run_id }}"
+          TODAY="$(date -u +%Y-%m-%d)"
+          BRANCH="curate/glam-tasks-${TODAY}-${{ github.run_id }}-${{ github.run_attempt }}"
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git checkout -B "$BRANCH"
           git add tasks/glam-tasks.yml tasks/glam-tasks.qmd
-          git commit -m "chore(tasks): refresh GLAM tasks catalogue ($(date +%Y-%m-%d))"
+          git commit -m "chore(tasks): refresh GLAM tasks catalogue (${TODAY})"
           git push -u origin "$BRANCH"
           gh pr create --draft \
             --base main \
             --head "$BRANCH" \
-            --title "Refresh AI Tasks for GLAM catalogue ($(date +%Y-%m-%d))" \
-            --body-file /tmp/curated-artifact/pr-body.md
+            --title "Refresh AI Tasks for GLAM catalogue (${TODAY})" \
+            --body-file /tmp/pr-body-final.md
