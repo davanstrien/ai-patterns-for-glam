@@ -476,13 +476,45 @@ async function main() {
       text-decoration: underline;
     }
     header#ch0-title-block-header {
-      margin-bottom: 1.5rem;
-      padding-bottom: 1rem;
+      margin-bottom: 1.1rem;
+      padding-bottom: 0.75rem;
       border-bottom: 2px solid #e5e7eb;
     }
     .quarto-title .title {
-      font-size: 24pt;
-      margin-bottom: 0.4rem;
+      font-size: 22pt;
+      margin-bottom: 0.5rem;
+    }
+    .quarto-title-meta-author {
+      display: grid !important;
+      grid-template-columns: 1fr 1fr !important;
+      gap: 0.1rem 1.5rem !important;
+      margin-bottom: 0.5rem !important;
+    }
+    .quarto-title-meta-heading {
+      font-size: 8pt !important;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #6b7280;
+      margin-bottom: 0.1rem !important;
+    }
+    .quarto-title-meta-contents p {
+      margin: 0 0 0.15rem 0 !important;
+    }
+    .quarto-title-meta {
+      margin-top: 0.25rem !important;
+    }
+    article.book-chapter[data-chapter-index="0"] h2,
+    article.book-chapter[data-chapter-index="0"] h3 {
+      margin-top: 0.65rem !important;
+      margin-bottom: 0.25rem !important;
+      padding-bottom: 0.15rem !important;
+    }
+    article.book-chapter[data-chapter-index="0"] p {
+      margin-bottom: 0.45rem !important;
+      line-height: 1.4 !important;
+    }
+    article.book-chapter[data-chapter-index="0"] .callout {
+      margin: 0.45rem 0 !important;
     }
   </style>
 </head>
