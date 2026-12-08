@@ -18,9 +18,10 @@ book:
   title: "AI Design Patterns for Information Professionals"
   description: "Practical AI design patterns for libraries, archives, museums, and other information professionals working with large collections."
   site-url: https://danielvanstrien.xyz/ai-patterns-for-glam
-  cover-image: cover.png
+  image: assets/og-card.png
   open-graph: true
-  twitter-card: true
+  twitter-card:
+    card-style: summary_large_image
   author:
     - name: Daniel van Strien
       affiliation: Hugging Face
