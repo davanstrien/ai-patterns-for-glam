@@ -1,6 +1,12 @@
-# Draft scheduled workflow — copy to .github/workflows/curate-glam-tasks.yml
-# once HF_TOKEN (fine-grained token with Inference Providers permission) is
-# configured in repository secrets.
+# Draft two-stage scheduled curation workflow — copy to
+# .github/workflows/curate-glam-tasks.yml once HF_TOKEN (fine-grained token
+# with Inference Providers permission) is configured in repository secrets.
+#
+# Architecture:
+#   Stage 1 (fast finder):  DeepSeek-V4.1-Flash verifies Hub repos/licences,
+#                           updates tasks/glam-tasks.yml, drafts /tmp/pr-body.md
+#   Stage 2 (stronger edit): DeepSeek-V4-Pro reviews git diff + /tmp/pr-body.md
+#                           for editorial tone, field boundaries, and overclaims
 name: Curate GLAM Tasks Catalogue
 
 on:
@@ -9,6 +15,10 @@ on:
     - cron: "0 8 1 * *"
   workflow_dispatch:
 
+concurrency:
+  group: curate-glam-tasks
+  cancel-in-progress: false
+
 permissions:
   contents: write
   pull-requests: write
@@ -16,25 +26,50 @@ permissions:
 jobs:
   curate:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
-      - name: Install uv and hf CLI
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+
+      - name: Install uv and huggingface_hub CLI
         run: |
-          curl -LsSf https://astral.sh/uv/install.sh | sh
-          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
-          "$HOME/.local/bin/uv" tool install huggingface_hub
+          python -m pip install --no-cache-dir "uv==0.7.12" "huggingface_hub>=1.0.0"
 
-      - name: Install Pi coding agent
-        run: npm install -g @mariozechner/pi-coding-agent
+      - name: Install Pi coding agent (pinned)
+        run: npm install -g @earendil-works/pi-coding-agent@1.5.2
 
-      - name: Run curation pass against tasks/glam-tasks.yml
+      - name: Stage 1 — Verify Hub state & propose YAML updates (fast model)
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: |
           PROMPT="$(cat scripts/curate_tasks_prompt.md)"
-          pi -p "$PROMPT" --mode json > /tmp/curate-log.jsonl
+          pi -p \
+            --provider huggingface \
+            --model deepseek-ai/DeepSeek-V4.1-Flash \
+            --thinking low \
+            --no-extensions --no-mcp --no-skills --no-session --no-context-files \
+            "$PROMPT"
+
+      - name: Stage 2 — Editorial & boundary review of diff (stronger model)
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          if git diff --quiet tasks/glam-tasks.yml; then
+            echo "Stage 1 proposed no YAML changes; skipping Stage 2."
+            exit 0
+          fi
+          PROMPT="$(cat scripts/review_tasks_prompt.md)"
+          pi -p \
+            --provider huggingface \
+            --model deepseek-ai/DeepSeek-V4-Pro \
+            --thinking low \
+            --no-extensions --no-mcp --no-skills --no-session --no-context-files \
+            "$PROMPT"
 
       - name: Verify generated QMD is in sync
         run: uv run scripts/build_tasks_qmd.py --check
@@ -47,15 +82,18 @@ jobs:
             echo "No changes proposed; skipping PR."
             exit 0
           fi
-          BRANCH="curate/glam-tasks-$(date +%Y-%m-%d)"
+          BRANCH="curate/glam-tasks-$(date +%Y-%m-%d)-${{ github.run_id }}"
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git checkout -b "$BRANCH"
+          git checkout -B "$BRANCH"
           git add tasks/glam-tasks.yml tasks/glam-tasks.qmd
           git commit -m "chore(tasks): refresh GLAM tasks catalogue ($(date +%Y-%m-%d))"
           git push -u origin "$BRANCH"
+          if [ ! -s /tmp/pr-body.md ]; then
+            printf 'Automated monthly check of `tasks/glam-tasks.yml` against live Hugging Face Hub metadata. Review diff before merging.\n' > /tmp/pr-body.md
+          fi
           gh pr create --draft \
             --base main \
             --head "$BRANCH" \
             --title "Refresh AI Tasks for GLAM catalogue ($(date +%Y-%m-%d))" \
-            --body "Automated monthly check of \`tasks/glam-tasks.yml\` against live Hugging Face Hub metadata. Review diff before merging."
+            --body-file /tmp/pr-body.md

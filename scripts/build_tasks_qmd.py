@@ -27,6 +27,7 @@ import argparse
 import html as html_lib
 import json
 from pathlib import Path
+import re
 import sys
 import yaml
 
@@ -221,6 +222,9 @@ TASK_SVGS: dict[str, str] = {
 }
 
 
+REPO_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*/[A-Za-z0-9][A-Za-z0-9._-]*$")
+
+
 def validate(data: dict) -> None:
     if not isinstance(data, dict) or "tasks" not in data or not isinstance(data["tasks"], list):
         raise ValueError("Top-level YAML must contain a 'tasks' list.")
@@ -229,14 +233,31 @@ def validate(data: dict) -> None:
         for field in REQUIRED_TASK_FIELDS:
             if field not in task or task[field] in (None, "", []):
                 raise ValueError(f"Task #{idx} ({task.get('id', '?')}) missing required field: {field}")
-        tid = task["id"]
+        tid = str(task["id"])
         if tid in seen_ids:
             raise ValueError(f"Duplicate task id: {tid}")
         seen_ids.add(tid)
+        for list_field in ("hf_task_slugs", "glam_use_cases", "recommended_models"):
+            if not isinstance(task[list_field], list):
+                raise ValueError(f"Task '{tid}' field '{list_field}' must be a list.")
         for midx, model in enumerate(task["recommended_models"], 1):
             for mfield in REQUIRED_MODEL_FIELDS:
                 if mfield not in model or not str(model[mfield]).strip():
                     raise ValueError(f"Task '{tid}' model #{midx} missing required field: {mfield}")
+            repo_id = str(model["repo_id"]).strip()
+            if not REPO_ID_RE.match(repo_id):
+                raise ValueError(f"Task '{tid}' model #{midx} invalid repo_id: {repo_id!r}")
+        for ridx, res in enumerate(task.get("glam_resources") or [], 1):
+            url = str(res.get("url", "")).strip()
+            if not url.startswith("https://"):
+                raise ValueError(f"Task '{tid}' resource #{ridx} url must start with https:// (got {url!r})")
+        ch = task.get("book_chapter")
+        if ch:
+            ch_path = (REPO_ROOT / "tasks" / ch["path"]).resolve()
+            if not ch_path.exists():
+                raise ValueError(f"Task '{tid}' book_chapter path not found: {ch['path']} ({ch_path})")
+        if tid not in TASK_SVGS:
+            print(f"WARNING: Task '{tid}' has no inline SVG in TASK_SVGS; rendering empty visual.", file=sys.stderr)
 
 
 def modality_bucket(modality: str) -> str:
@@ -288,11 +309,11 @@ def render_ssr_cards(tasks_js: list[dict]) -> str:
 def render_json_ld(data: dict) -> str:
     item_list = {
         "@context": "https://schema.org",
-        "@type": "ItemList",
+        "@type": ["ItemList", "CreativeWork"],
         "name": "AI Tasks for GLAM",
         "description": "Practical guide mapping Hugging Face ML tasks to cultural heritage (GLAM) collection workflows with small open-weights candidate models.",
         "license": "https://creativecommons.org/licenses/by/4.0/",
-        "dateModified": data.get("last_reviewed", ""),
+        "dateModified": str(data.get("last_reviewed", "")),
         "numberOfItems": len(data["tasks"]),
         "itemListElement": [
             {
@@ -305,7 +326,7 @@ def render_json_ld(data: dict) -> str:
             for idx, t in enumerate(data["tasks"], 1)
         ],
     }
-    raw = json.dumps(item_list, ensure_ascii=False).replace("</", "<\\/")
+    raw = json.dumps(item_list, ensure_ascii=False, default=str).replace("</", "<\\/")
     return f'<script type="application/ld+json">{raw}</script>'
 
 
@@ -323,10 +344,11 @@ def build_explorer_block(data: dict) -> str:
 
     payload = json.dumps(
         {
-            "last_reviewed": data.get("last_reviewed", ""),
+            "last_reviewed": str(data.get("last_reviewed", "")),
             "tasks": tasks_js,
         },
         ensure_ascii=False,
+        default=str,
     ).replace("</", "<\\/")
 
     ssr_cards_html = render_ssr_cards(tasks_js)
@@ -494,6 +516,8 @@ def build_explorer_block(data: dict) -> str:
     font-family: var(--bs-font-monospace, ui-monospace, monospace);
     font-size: 0.73rem;
     color: var(--g-muted);
+    overflow-wrap: anywhere;
+    word-break: break-word;
   }}
   .glam-card-title {{
     margin: 0;
@@ -570,6 +594,16 @@ def build_explorer_block(data: dict) -> str:
     justify-content: space-between;
     align-items: flex-start;
     gap: 0.75rem;
+  }}
+  .glam-drawer-header > div:first-child {{
+    min-width: 0;
+  }}
+  .glam-drawer-title {{
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
   }}
   .glam-drawer-badges {{
     display: flex;
@@ -669,6 +703,8 @@ def build_explorer_block(data: dict) -> str:
     font-size: 0.83rem;
     font-weight: 600;
     color: var(--g-accent);
+    overflow-wrap: anywhere;
+    word-break: break-word;
   }}
   .glam-lic {{
     font-family: var(--bs-font-monospace, ui-monospace, monospace);
@@ -729,6 +765,30 @@ def build_explorer_block(data: dict) -> str:
     gap: 0.45rem;
   }}
 
+  @media (max-width: 576px) {{
+    .glam-right-controls {{
+      width: 100%;
+    }}
+    .glam-search {{
+      width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+      font-size: 1rem;
+    }}
+    .glam-toggle {{
+      align-items: flex-start;
+    }}
+    .glam-toggle input {{
+      margin-top: 0.22rem;
+      flex-shrink: 0;
+    }}
+    .glam-drawer-header,
+    .glam-drawer-content {{
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }}
+  }}
+
   /* Keep clean Markdown tables for PDF/print and search indexing; show interactive UI on screen */
   .glam-print-only {{ display: none; }}
   @media print {{
@@ -736,6 +796,12 @@ def build_explorer_block(data: dict) -> str:
     .glam-print-only {{ display: block !important; }}
   }}
 </style>
+<noscript>
+  <style>
+    .glam-print-only {{ display: block !important; }}
+    .glam-controls, .glam-status, .glam-open-hint {{ display: none !important; }}
+  </style>
+</noscript>
 
 <div class="glam-explorer" id="glam-explorer-root">
   <div class="glam-controls" role="region" aria-label="Filter GLAM tasks">
@@ -749,7 +815,7 @@ def build_explorer_block(data: dict) -> str:
     </div>
   </div>
   <div class="glam-status">
-    <span id="glam-status-count">Showing {len(tasks_js)} of {len(tasks_js)} tasks · {total_models} of {total_models} candidate models</span>
+    <span id="glam-status-count" aria-live="polite">Showing {len(tasks_js)} of {len(tasks_js)} tasks · {total_models} of {total_models} candidate models</span>
     <span>Click any card for candidate models, licences, and caveats</span>
   </div>
   <div class="glam-grid" id="glam-task-grid">
@@ -762,11 +828,11 @@ def build_explorer_block(data: dict) -> str:
   <div class="glam-drawer-header">
     <div>
       <div class="glam-drawer-badges" id="glam-drawer-badges"></div>
-      <h2 id="glam-drawer-title" style="margin:0; font-size:1.25rem; font-weight:600; border:none; padding:0;"></h2>
+      <div class="glam-drawer-title" id="glam-drawer-title" role="heading" aria-level="2"></div>
     </div>
     <div class="glam-drawer-actions">
       <button type="button" class="glam-btn" id="glam-copy-link">Copy link</button>
-      <button type="button" class="glam-btn" id="glam-drawer-close" aria-label="Close task details">Esc &times;</button>
+      <button type="button" class="glam-btn" id="glam-drawer-close" aria-label="Close task details">Close &times;</button>
     </div>
   </div>
   <div class="glam-drawer-content" id="glam-drawer-content"></div>
@@ -775,13 +841,14 @@ def build_explorer_block(data: dict) -> str:
 <script>
 (function() {{
   const DATA = {payload};
-  const PERMISSIVE = new Set(["apache-2.0", "mit", "cc-by-4.0"]);
+  const PERMISSIVE = new Set(["apache-2.0", "mit", "cc-by-4.0", "cc-by-3.0", "bsd-2-clause", "bsd-3-clause", "isc", "cc0-1.0"]);
 
   let activeBucket = "All";
   let query = "";
   let permissiveOnly = false;
   let activeTaskId = null;
   let lastTriggerEl = null;
+  let inertedNodes = [];
 
   const esc = (s) => String(s ?? "")
     .replace(/&/g, "&amp;")
@@ -803,7 +870,6 @@ def build_explorer_block(data: dict) -> str:
   const backdropEl = document.getElementById("glam-backdrop");
   const closeBtn = document.getElementById("glam-drawer-close");
   const copyLinkBtn = document.getElementById("glam-copy-link");
-  const explorerRoot = document.getElementById("glam-explorer-root");
 
   // Portal backdrop + drawer to document.body so they sit above Quarto's sidebar stacking context
   document.body.append(backdropEl, drawerEl);
@@ -813,17 +879,30 @@ def build_explorer_block(data: dict) -> str:
     return lics.length <= 2 ? lics.join(", ") : `${{lics[0]}}, +${{lics.length - 1}} more`;
   }}
 
-  function renderPills() {{
+  function initPills() {{
     pillsEl.innerHTML = "";
     for (const b of buckets) {{
       const count = b === "All" ? DATA.tasks.length : DATA.tasks.filter((t) => t.bucket === b).length;
       const btn = document.createElement("button");
       btn.type = "button";
+      btn.dataset.bucket = b;
       btn.className = "glam-pill" + (activeBucket === b ? " active" : "");
       btn.setAttribute("aria-pressed", String(activeBucket === b));
       btn.textContent = `${{b}} (${{count}})`;
-      btn.onclick = () => {{ activeBucket = b; renderPills(); renderGrid(); }};
+      btn.onclick = () => {{
+        activeBucket = b;
+        updatePills();
+        renderGrid();
+      }};
       pillsEl.appendChild(btn);
+    }}
+  }}
+
+  function updatePills() {{
+    for (const btn of pillsEl.querySelectorAll("button[data-bucket]")) {{
+      const isActive = btn.dataset.bucket === activeBucket;
+      btn.classList.toggle("active", isActive);
+      btn.setAttribute("aria-pressed", String(isActive));
     }}
   }}
 
@@ -831,24 +910,25 @@ def build_explorer_block(data: dict) -> str:
     const q = query.trim().toLowerCase();
     const visible = DATA.tasks.filter((t) => {{
       if (activeBucket !== "All" && t.bucket !== activeBucket) return false;
-      if (filteredModels(t).length === 0) return false;
+      const models = filteredModels(t);
+      if (models.length === 0) return false;
       if (!q) return true;
       const hay = [
         t.title, t.summary, t.modality, ...t.hf_task_slugs,
-        ...t.glam_use_cases, t.watch_outs,
-        ...t.recommended_models.map((m) => `${{m.repo_id}} ${{m.license}} ${{m.why}}`)
+        ...t.glam_use_cases, t.watch_outs, t.agent_training_hint,
+        ...models.map((m) => `${{m.repo_id}} ${{m.license}} ${{m.why}}`)
       ].join(" ").toLowerCase();
       return hay.includes(q);
     }});
 
     const totalModels = DATA.tasks.reduce((acc, t) => acc + t.recommended_models.length, 0);
     const shownModels = visible.reduce((acc, t) => acc + filteredModels(t).length, 0);
-    const hiddenByLicence = DATA.tasks.reduce(
+    const hiddenByLicence = visible.reduce(
       (acc, t) => acc + (t.recommended_models.length - filteredModels(t).length),
       0
     );
     const licenceNote = permissiveOnly && hiddenByLicence > 0
-      ? ` (${{hiddenByLicence}} copyleft hidden)`
+      ? ` (${{hiddenByLicence}} non-permissive hidden)`
       : "";
     statusEl.textContent = `Showing ${{visible.length}} of ${{DATA.tasks.length}} tasks · ${{shownModels}} of ${{totalModels}} candidate models${{licenceNote}}`;
 
@@ -892,9 +972,30 @@ def build_explorer_block(data: dict) -> str:
     }}
   }}
 
+  function setBackgroundInert(enable) {{
+    if (enable) {{
+      inertedNodes = [];
+      for (const el of Array.from(document.body.children)) {{
+        if (el === drawerEl || el === backdropEl) continue;
+        if (!el.hasAttribute("inert")) {{
+          el.setAttribute("inert", "");
+          inertedNodes.push(el);
+        }}
+      }}
+    }} else {{
+      for (const el of inertedNodes) {{
+        el.removeAttribute("inert");
+      }}
+      inertedNodes = [];
+    }}
+  }}
+
   function openDrawer(t, triggerEl, pushHash) {{
+    const wasOpen = Boolean(activeTaskId);
     activeTaskId = t.id;
-    lastTriggerEl = triggerEl || document.activeElement;
+    if (!wasOpen) {{
+      lastTriggerEl = triggerEl || document.activeElement;
+    }}
 
     if (pushHash && window.location.hash !== `#${{t.id}}`) {{
       history.pushState(null, "", `#${{t.id}}`);
@@ -902,7 +1003,6 @@ def build_explorer_block(data: dict) -> str:
 
     document.getElementById("glam-drawer-badges").innerHTML = `
       <span class="glam-badge glam-badge-${{esc(t.bucket)}}">${{esc(t.modality)}}</span>
-      ${{t.hf_task_slugs.map((s) => `<a class="glam-slug" href="https://huggingface.co/tasks/${{encodeURIComponent(s)}}" target="_blank" rel="noopener">hf.co/tasks/${{esc(s)}} &#8599;</a>`).join("")}}
     `;
     document.getElementById("glam-drawer-title").textContent = t.title;
 
@@ -969,27 +1069,33 @@ def build_explorer_block(data: dict) -> str:
     drawerEl.classList.add("open");
     drawerEl.setAttribute("aria-hidden", "false");
     backdropEl.classList.add("open");
-    explorerRoot.setAttribute("inert", "");
-    document.body.style.overflow = "hidden";
+    if (!wasOpen) {{
+      setBackgroundInert(true);
+      document.body.style.overflow = "hidden";
+    }}
     copyLinkBtn.textContent = "Copy link";
     closeBtn.focus();
   }}
 
   function closeDrawer(updateHash) {{
     if (!activeTaskId) return;
+    const closedId = activeTaskId;
     activeTaskId = null;
     drawerEl.classList.remove("open");
     drawerEl.setAttribute("aria-hidden", "true");
     drawerEl.setAttribute("inert", "");
     backdropEl.classList.remove("open");
-    explorerRoot.removeAttribute("inert");
+    setBackgroundInert(false);
     document.body.style.overflow = "";
     if (updateHash && window.location.hash) {{
       history.pushState(null, "", window.location.pathname + window.location.search);
     }}
-    if (lastTriggerEl && typeof lastTriggerEl.focus === "function") {{
-      lastTriggerEl.focus();
+    const fallbackCard = gridEl.querySelector(`[data-task-id="${{CSS.escape(closedId)}}"]`);
+    const target = (lastTriggerEl && document.contains(lastTriggerEl)) ? lastTriggerEl : fallbackCard;
+    if (target && typeof target.focus === "function") {{
+      target.focus();
     }}
+    lastTriggerEl = null;
   }}
 
   function syncFromHash() {{
@@ -1016,9 +1122,29 @@ def build_explorer_block(data: dict) -> str:
   }};
 
   document.addEventListener("keydown", (e) => {{
-    if (e.key === "Escape" && activeTaskId) closeDrawer(true);
+    if (!activeTaskId) return;
+    if (e.key === "Escape") {{
+      closeDrawer(true);
+      return;
+    }}
+    if (e.key === "Tab") {{
+      const focusable = Array.from(
+        drawerEl.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])')
+      ).filter((el) => el.offsetParent !== null);
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {{
+        e.preventDefault();
+        last.focus();
+      }} else if (!e.shiftKey && document.activeElement === last) {{
+        e.preventDefault();
+        first.focus();
+      }}
+    }}
   }});
   window.addEventListener("hashchange", syncFromHash);
+  window.addEventListener("popstate", syncFromHash);
 
   document.getElementById("glam-search-input").addEventListener("input", (e) => {{
     query = e.target.value;
@@ -1033,7 +1159,7 @@ def build_explorer_block(data: dict) -> str:
     }}
   }});
 
-  renderPills();
+  initPills();
   renderGrid();
   syncFromHash();
 }})();
@@ -1069,7 +1195,7 @@ def render_qmd(data: dict) -> str:
         "",
         "::: {.glam-print-only}",
         "",
-        "## Quick Reference",
+        "## Quick Reference {.unnumbered}",
         "",
         "| Task | Modality | Typical GLAM job | Candidate models |",
         "|---|---|---|---|",
@@ -1086,16 +1212,16 @@ def render_qmd(data: dict) -> str:
         )
 
     lines.append("")
-    lines.append(': {tbl-colwidths="[24,14,36,26]"}')
+    lines.append(': {tbl-colwidths="[24,14,34,28]"}')
     lines.append("")
 
     for task in tasks:
-        lines.append(f"## {task['title']}")
+        lines.append(f"## {task['title']} {{#{task['id']} .unnumbered}}")
         lines.append("")
         task_links = " · ".join(
             f"[`{slug}`](https://huggingface.co/tasks/{slug})" for slug in task["hf_task_slugs"]
         )
-        meta_bits = [f"**Modality:** {task['modality']}", f"**HF Tasks:** {task_links}"]
+        meta_bits = [f"**Modality:** {task['modality']}", f"**Generic intro (HF Tasks):** {task_links}"]
         if task.get("book_chapter"):
             ch = task["book_chapter"]
             meta_bits.append(f"**Related chapter:** [{ch['label']}]({ch['path']})")
@@ -1103,12 +1229,12 @@ def render_qmd(data: dict) -> str:
         lines.append("")
         lines.append(task["summary"])
         lines.append("")
-        lines.append("### GLAM use cases")
+        lines.append("### GLAM use cases {.unnumbered}")
         lines.append("")
         for uc in task["glam_use_cases"]:
             lines.append(f"- {uc}")
         lines.append("")
-        lines.append("### Candidate open models to test")
+        lines.append("### Candidate open models to test {.unnumbered}")
         lines.append("")
         lines.append("| Model | Size & licence | Why it is worth testing |")
         lines.append("|---|---|---|")
@@ -1119,7 +1245,7 @@ def render_qmd(data: dict) -> str:
                 f"| [`{repo}`](https://huggingface.co/{repo}) | {size_lic} | {md_escape(m['why'])} |"
             )
         lines.append("")
-        lines.append(': {tbl-colwidths="[34,18,48]"}')
+        lines.append(': {tbl-colwidths="[38,18,44]"}')
         lines.append("")
         resources = task.get("glam_resources") or []
         if resources:
@@ -1128,7 +1254,7 @@ def render_qmd(data: dict) -> str:
             lines.append("")
         lines.append("::: {.callout-note}")
         lines.append("## Training your own model with an agent")
-        lines.append(task["agent_training_hint"])
+        lines.append(f"{task['agent_training_hint']} See [Agentic Data and Model Development](../patterns/agentic-workflows.qmd).")
         lines.append(":::")
         lines.append("")
         lines.append("::: {.callout-tip}")
@@ -1141,7 +1267,7 @@ def render_qmd(data: dict) -> str:
         [
             ":::",
             "",
-            "## How This Page Is Maintained",
+            "## How This Page Is Maintained {.unnumbered}",
             "",
             "The task catalogue lives in [`tasks/glam-tasks.yml`](https://github.com/davanstrien/ai-patterns-for-glam/blob/main/tasks/glam-tasks.yml) and is rendered into this page by `scripts/build_tasks_qmd.py`. Separating the editorial GLAM framing (`glam_use_cases`, `watch_outs`) from the candidate model list (`recommended_models`, licences, verification dates) makes it straightforward to check links, licences, and newer small open models on a schedule via pull requests — with a human editor reviewing every change before merge.",
             "",

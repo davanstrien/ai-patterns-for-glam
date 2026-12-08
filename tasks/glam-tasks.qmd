@@ -18,7 +18,7 @@ This chapter adapts the [Hugging Face Tasks](https://huggingface.co/tasks) taxon
 :::
 
 ```{=html}
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "AI Tasks for GLAM", "description": "Practical guide mapping Hugging Face ML tasks to cultural heritage (GLAM) collection workflows with small open-weights candidate models.", "license": "https://creativecommons.org/licenses/by/4.0/", "dateModified": "2026-12-08", "numberOfItems": 9, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "OCR & Layout Extraction", "description": "Turn scanned books, newspapers, letters, and archival pages into structured Markdown or HTML while preserving columns, tables, and reading order.", "url": "https://danielvanstrien.xyz/ai-patterns-for-glam/tasks/glam-tasks.html#ocr-and-layout"}, {"@type": "ListItem", "position": 2, "name": "Structured Information Extraction", "description": "Extract specific fields (shelfmark, author, date, place, subject) directly into a strict JSON schema rather than dumping raw text.", "url": "https://danielvanstrien.xyz/ai-patterns-for-glam/tasks/glam-tasks.html#structured-extraction"}, {"@type": "ListItem", "position": 3, "name": "Decision & Routing Models", "description": "Small, fast models that make a single concrete routing or triage decision — deciding which pipeline, model tier, or team an item should go to.", "url": "https://danielvanstrien.xyz/ai-patterns-for-glam/tasks/glam-tasks.html#decision-and-routing"}, {"@type": "ListItem", "position": 4, "name": "Image Classification & Pre-Filtering", "description": "Sort images into fixed categories (blank vs content, illustrated vs text-only, cover vs interior page) in milliseconds on a CPU.", "url": "https://danielvanstrien.xyz/ai-patterns-for-glam/tasks/glam-tasks.html#image-classification"}, {"@type": "ListItem", "position": 5, "name": "Object Detection & Layout Cropping", "description": "Locate bounding boxes or precise masks around regions of interest — illustrations, photographs, individual cards, or page margins.", "url": "https://danielvanstrien.xyz/ai-patterns-for-glam/tasks/glam-tasks.html#object-detection-and-segmentation"}, {"@type": "ListItem", "position": 6, "name": "Text & Zero-Shot Classification", "description": "Assign subject terms, genres, or quality flags to catalogue descriptions and records without paying LLM-per-row costs.", "url": "https://danielvanstrien.xyz/ai-patterns-for-glam/tasks/glam-tasks.html#text-and-zero-shot-classification"}, {"@type": "ListItem", "position": 7, "name": "Named Entity Recognition & PII Screening", "description": "Spot people, places, organisations, dates, shelfmarks, or sensitive personal data (PII) inside OCR text, finding aids, and born-digital archives.", "url": "https://danielvanstrien.xyz/ai-patterns-for-glam/tasks/glam-tasks.html#ner-and-pii"}, {"@type": "ListItem", "position": 8, "name": "Embeddings & Semantic Search", "description": "Turn catalogue records, finding aids, or page chunks into vectors so readers can search by meaning across differing cataloguing conventions and languages.", "url": "https://danielvanstrien.xyz/ai-patterns-for-glam/tasks/glam-tasks.html#embeddings-and-semantic-search"}, {"@type": "ListItem", "position": 9, "name": "Audio & Oral History Transcription", "description": "Transcribe oral histories, lectures, radio broadcasts, and AV holdings with word-level timestamps so audio collections become searchable.", "url": "https://danielvanstrien.xyz/ai-patterns-for-glam/tasks/glam-tasks.html#audio-transcription"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["ItemList", "CreativeWork"], "name": "AI Tasks for GLAM", "description": "Practical guide mapping Hugging Face ML tasks to cultural heritage (GLAM) collection workflows with small open-weights candidate models.", "license": "https://creativecommons.org/licenses/by/4.0/", "dateModified": "2026-12-08", "numberOfItems": 9, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "OCR & Layout Extraction", "description": "Turn scanned books, newspapers, letters, and archival pages into structured Markdown or HTML while preserving columns, tables, and reading order.", "url": "https://danielvanstrien.xyz/ai-patterns-for-glam/tasks/glam-tasks.html#ocr-and-layout"}, {"@type": "ListItem", "position": 2, "name": "Structured Information Extraction", "description": "Extract specific fields (shelfmark, author, date, place, subject) directly into a strict JSON schema rather than dumping raw text.", "url": "https://danielvanstrien.xyz/ai-patterns-for-glam/tasks/glam-tasks.html#structured-extraction"}, {"@type": "ListItem", "position": 3, "name": "Decision & Routing Models", "description": "Small, fast models that make a single concrete routing or triage decision — deciding which pipeline, model tier, or team an item should go to.", "url": "https://danielvanstrien.xyz/ai-patterns-for-glam/tasks/glam-tasks.html#decision-and-routing"}, {"@type": "ListItem", "position": 4, "name": "Image Classification & Pre-Filtering", "description": "Sort images into fixed categories (blank vs content, illustrated vs text-only, cover vs interior page) in milliseconds on a CPU.", "url": "https://danielvanstrien.xyz/ai-patterns-for-glam/tasks/glam-tasks.html#image-classification"}, {"@type": "ListItem", "position": 5, "name": "Object Detection & Layout Cropping", "description": "Locate bounding boxes or precise masks around regions of interest — illustrations, photographs, individual cards, or page margins.", "url": "https://danielvanstrien.xyz/ai-patterns-for-glam/tasks/glam-tasks.html#object-detection-and-segmentation"}, {"@type": "ListItem", "position": 6, "name": "Text & Zero-Shot Classification", "description": "Assign subject terms, genres, or quality flags to catalogue descriptions and records without paying LLM-per-row costs.", "url": "https://danielvanstrien.xyz/ai-patterns-for-glam/tasks/glam-tasks.html#text-and-zero-shot-classification"}, {"@type": "ListItem", "position": 7, "name": "Named Entity Recognition & PII Screening", "description": "Spot people, places, organisations, dates, shelfmarks, or sensitive personal data (PII) inside OCR text, finding aids, and born-digital archives.", "url": "https://danielvanstrien.xyz/ai-patterns-for-glam/tasks/glam-tasks.html#ner-and-pii"}, {"@type": "ListItem", "position": 8, "name": "Embeddings & Semantic Search", "description": "Turn catalogue records, finding aids, or page chunks into vectors so readers can search by meaning across differing cataloguing conventions and languages.", "url": "https://danielvanstrien.xyz/ai-patterns-for-glam/tasks/glam-tasks.html#embeddings-and-semantic-search"}, {"@type": "ListItem", "position": 9, "name": "Audio & Oral History Transcription", "description": "Transcribe oral histories, lectures, radio broadcasts, and AV holdings with word-level timestamps so audio collections become searchable.", "url": "https://danielvanstrien.xyz/ai-patterns-for-glam/tasks/glam-tasks.html#audio-transcription"}]}</script>
 <style>
   .glam-explorer,
   .glam-drawer {
@@ -178,6 +178,8 @@ This chapter adapts the [Hugging Face Tasks](https://huggingface.co/tasks) taxon
     font-family: var(--bs-font-monospace, ui-monospace, monospace);
     font-size: 0.73rem;
     color: var(--g-muted);
+    overflow-wrap: anywhere;
+    word-break: break-word;
   }
   .glam-card-title {
     margin: 0;
@@ -254,6 +256,16 @@ This chapter adapts the [Hugging Face Tasks](https://huggingface.co/tasks) taxon
     justify-content: space-between;
     align-items: flex-start;
     gap: 0.75rem;
+  }
+  .glam-drawer-header > div:first-child {
+    min-width: 0;
+  }
+  .glam-drawer-title {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
   }
   .glam-drawer-badges {
     display: flex;
@@ -353,6 +365,8 @@ This chapter adapts the [Hugging Face Tasks](https://huggingface.co/tasks) taxon
     font-size: 0.83rem;
     font-weight: 600;
     color: var(--g-accent);
+    overflow-wrap: anywhere;
+    word-break: break-word;
   }
   .glam-lic {
     font-family: var(--bs-font-monospace, ui-monospace, monospace);
@@ -413,6 +427,30 @@ This chapter adapts the [Hugging Face Tasks](https://huggingface.co/tasks) taxon
     gap: 0.45rem;
   }
 
+  @media (max-width: 576px) {
+    .glam-right-controls {
+      width: 100%;
+    }
+    .glam-search {
+      width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+      font-size: 1rem;
+    }
+    .glam-toggle {
+      align-items: flex-start;
+    }
+    .glam-toggle input {
+      margin-top: 0.22rem;
+      flex-shrink: 0;
+    }
+    .glam-drawer-header,
+    .glam-drawer-content {
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+  }
+
   /* Keep clean Markdown tables for PDF/print and search indexing; show interactive UI on screen */
   .glam-print-only { display: none; }
   @media print {
@@ -420,6 +458,12 @@ This chapter adapts the [Hugging Face Tasks](https://huggingface.co/tasks) taxon
     .glam-print-only { display: block !important; }
   }
 </style>
+<noscript>
+  <style>
+    .glam-print-only { display: block !important; }
+    .glam-controls, .glam-status, .glam-open-hint { display: none !important; }
+  </style>
+</noscript>
 
 <div class="glam-explorer" id="glam-explorer-root">
   <div class="glam-controls" role="region" aria-label="Filter GLAM tasks">
@@ -433,11 +477,11 @@ This chapter adapts the [Hugging Face Tasks](https://huggingface.co/tasks) taxon
     </div>
   </div>
   <div class="glam-status">
-    <span id="glam-status-count">Showing 9 of 9 tasks · 26 of 26 candidate models</span>
+    <span id="glam-status-count" aria-live="polite">Showing 9 of 9 tasks · 27 of 27 candidate models</span>
     <span>Click any card for candidate models, licences, and caveats</span>
   </div>
   <div class="glam-grid" id="glam-task-grid">
-    <article class="glam-card" tabindex="0" role="button" aria-label="Inspect OCR &amp; Layout Extraction (4 candidate models)" data-task-id="ocr-and-layout">
+    <article class="glam-card" tabindex="0" role="button" aria-label="Inspect OCR &amp; Layout Extraction (5 candidate models)" data-task-id="ocr-and-layout">
       <div class="glam-card-visual"><svg viewBox="0 0 280 112" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <rect x="14" y="14" width="96" height="84" rx="4" fill="#F5F1E8" stroke="#C8BFA9" stroke-width="1.5"/>
   <rect x="24" y="24" width="76" height="8" rx="2" fill="#8C7E66"/>
@@ -466,7 +510,7 @@ This chapter adapts the [Hugging Face Tasks](https://huggingface.co/tasks) taxon
         <div class="glam-card-title">OCR &amp; Layout Extraction</div>
         <p class="glam-card-summary">Turn scanned books, newspapers, letters, and archival pages into structured Markdown or HTML while preserving columns, tables, and reading order.</p>
         <div class="glam-card-footer">
-          <span class="glam-count-summary">4 candidates &middot; Apache-2.0</span>
+          <span class="glam-count-summary">5 candidates &middot; Apache-2.0</span>
           <span class="glam-open-hint">Inspect &rarr;</span>
         </div>
       </div>
@@ -493,7 +537,7 @@ This chapter adapts the [Hugging Face Tasks](https://huggingface.co/tasks) taxon
       <div class="glam-card-body">
         <div class="glam-card-meta">
           <span class="glam-badge glam-badge-Documents">Document images &amp; text</span>
-          <span class="glam-slug">image-to-text</span>
+          <span class="glam-slug">image-text-to-text</span>
         </div>
         <div class="glam-card-title">Structured Information Extraction</div>
         <p class="glam-card-summary">Extract specific fields (shelfmark, author, date, place, subject) directly into a strict JSON schema rather than dumping raw text.</p>
@@ -739,11 +783,11 @@ This chapter adapts the [Hugging Face Tasks](https://huggingface.co/tasks) taxon
   <div class="glam-drawer-header">
     <div>
       <div class="glam-drawer-badges" id="glam-drawer-badges"></div>
-      <h2 id="glam-drawer-title" style="margin:0; font-size:1.25rem; font-weight:600; border:none; padding:0;"></h2>
+      <div class="glam-drawer-title" id="glam-drawer-title" role="heading" aria-level="2"></div>
     </div>
     <div class="glam-drawer-actions">
       <button type="button" class="glam-btn" id="glam-copy-link">Copy link</button>
-      <button type="button" class="glam-btn" id="glam-drawer-close" aria-label="Close task details">Esc &times;</button>
+      <button type="button" class="glam-btn" id="glam-drawer-close" aria-label="Close task details">Close &times;</button>
     </div>
   </div>
   <div class="glam-drawer-content" id="glam-drawer-content"></div>
@@ -751,14 +795,15 @@ This chapter adapts the [Hugging Face Tasks](https://huggingface.co/tasks) taxon
 
 <script>
 (function() {
-  const DATA = {"last_reviewed": "2026-12-08", "tasks": [{"id": "ocr-and-layout", "title": "OCR & Layout Extraction", "modality": "Document images", "hf_task_slugs": ["image-text-to-text"], "summary": "Turn scanned books, newspapers, letters, and archival pages into structured Markdown or HTML while preserving columns, tables, and reading order.", "glam_use_cases": ["Re-OCRing legacy historical print and newspapers where older engines scramble multi-column layouts.", "Converting typed transcriptions, finding aids, and administrative records into clean Markdown for search and RAG.", "Extracting tables from historical directories, statistical reports, and catalogues."], "recommended_models": [{"repo_id": "lightonai/LightOnOCR-3-0.8B", "size": "0.8B", "license": "Apache-2.0", "why": "Fast, low-cost candidate to test on typed and clean printed pages; runs comfortably on a single modest GPU.", "verified_date": "2026-12-08"}, {"repo_id": "PaddlePaddle/PaddleOCR-VL-1.8", "size": "0.96B", "license": "Apache-2.0", "why": "Strong on historical print, multi-column layouts, and multilingual/Latin pages.", "verified_date": "2026-12-08"}, {"repo_id": "ibm-granite/granite-docling-v2-2b", "size": "2B", "license": "Apache-2.0", "why": "Good candidate when structured document layout tags and downstream parsing matter.", "verified_date": "2026-12-08"}, {"repo_id": "lightonai/LightOnOCR-3-4B", "size": "4B", "license": "Apache-2.0", "why": "Step-up candidate when the 0.8B tier struggles on noisier scans or cursive handwriting.", "verified_date": "2026-12-08"}], "glam_resources": [{"label": "BHL Historical OCR Leaderboard", "url": "https://huggingface.co/spaces/finebooks/bhl-ocr-leaderboard"}, {"label": "BigLAM datasets on Hugging Face", "url": "https://huggingface.co/biglam"}], "watch_outs": "Model rankings flip depending on material — always run 2–3 models on a small sample of your own scans first. Small general OCR VLMs still hit a steep cliff on medieval paleography and heavy abbreviations, where dedicated HTR tools (such as Kraken with CATMuS Medieval) remain much more reliable.", "agent_training_hint": "Usually you should evaluate off-the-shelf OCR models before fine-tuning. If your collection has a distinctive script or house typography and you have even 200–500 aligned page transcriptions, a coding agent can align image/text pairs, check for leakage, and run a LoRA fine-tune on a 0.8B–4B VLM in a single GPU job.", "book_chapter": {"label": "VLM-Based OCR", "href": "../patterns/vlm-ocr.html"}, "bucket": "Documents", "svg": "<svg viewBox=\"0 0 280 112\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\">\n  <rect x=\"14\" y=\"14\" width=\"96\" height=\"84\" rx=\"4\" fill=\"#F5F1E8\" stroke=\"#C8BFA9\" stroke-width=\"1.5\"/>\n  <rect x=\"24\" y=\"24\" width=\"76\" height=\"8\" rx=\"2\" fill=\"#8C7E66\"/>\n  <rect x=\"24\" y=\"39\" width=\"34\" height=\"5\" rx=\"1.5\" fill=\"#B5AA95\"/>\n  <rect x=\"24\" y=\"48\" width=\"34\" height=\"5\" rx=\"1.5\" fill=\"#B5AA95\"/>\n  <rect x=\"24\" y=\"57\" width=\"28\" height=\"5\" rx=\"1.5\" fill=\"#B5AA95\"/>\n  <rect x=\"24\" y=\"68\" width=\"34\" height=\"19\" rx=\"2\" fill=\"#DDD4C3\" stroke=\"#B5AA95\"/>\n  <rect x=\"64\" y=\"39\" width=\"36\" height=\"5\" rx=\"1.5\" fill=\"#B5AA95\"/>\n  <rect x=\"64\" y=\"48\" width=\"36\" height=\"5\" rx=\"1.5\" fill=\"#B5AA95\"/>\n  <rect x=\"64\" y=\"57\" width=\"30\" height=\"5\" rx=\"1.5\" fill=\"#B5AA95\"/>\n  <rect x=\"64\" y=\"68\" width=\"36\" height=\"5\" rx=\"1.5\" fill=\"#B5AA95\"/>\n  <rect x=\"64\" y=\"77\" width=\"26\" height=\"5\" rx=\"1.5\" fill=\"#B5AA95\"/>\n  <path d=\"M122 56H152M146 50L153 56L146 62\" stroke=\"#2761E3\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  <rect x=\"166\" y=\"14\" width=\"100\" height=\"84\" rx=\"4\" fill=\"#FFFFFF\" stroke=\"#2761E3\" stroke-width=\"1.5\"/>\n  <text x=\"176\" y=\"33\" font-family=\"ui-monospace, monospace\" font-size=\"10\" font-weight=\"700\" fill=\"#2761E3\"># Heading<\/text>\n  <text x=\"176\" y=\"49\" font-family=\"ui-monospace, monospace\" font-size=\"8.5\" fill=\"#343A40\">Column 1 text...<\/text>\n  <text x=\"176\" y=\"62\" font-family=\"ui-monospace, monospace\" font-size=\"8.5\" fill=\"#343A40\">Column 2 text...<\/text>\n  <rect x=\"176\" y=\"71\" width=\"78\" height=\"17\" rx=\"2\" fill=\"#EFF4FF\" stroke=\"#BFDBFE\"/>\n  <text x=\"181\" y=\"83\" font-family=\"ui-monospace, monospace\" font-size=\"8\" fill=\"#1D4ED8\">| Year | Count |<\/text>\n<\/svg>"}, {"id": "structured-extraction", "title": "Structured Information Extraction", "modality": "Document images & text", "hf_task_slugs": ["image-to-text", "image-text-to-text"], "summary": "Extract specific fields (shelfmark, author, date, place, subject) directly into a strict JSON schema rather than dumping raw text.", "glam_use_cases": ["Turning scanned manuscript index cards into catalogue records with validated fields.", "Pulling title, publisher, year, and ISBN from born-digital PDFs and title pages.", "Parsing standardised museum accession registers, shipping manifests, or herbarium labels."], "recommended_models": [{"repo_id": "numind/NuExtract3", "size": "4B", "license": "Apache-2.0", "why": "Purpose-built for schema-constrained extraction from images and text; works best with flat schemas.", "verified_date": "2026-12-08"}, {"repo_id": "Qwen/Qwen3-VL-8B-Instruct", "size": "8B", "license": "Apache-2.0", "why": "Strong general vision-language candidate when you need structured JSON across messy layouts.", "verified_date": "2026-12-08"}, {"repo_id": "small-models-for-glam/index-card-extractor-4b-v0.1", "size": "4B", "license": "Apache-2.0", "why": "GLAM-tuned example showing how a small specialist model can replace larger general VLMs on catalogue cards.", "verified_date": "2026-12-08"}], "glam_resources": [{"label": "small-models-for-glam organisation", "url": "https://huggingface.co/small-models-for-glam"}], "watch_outs": "Keep schemas flat where possible — deeply nested JSON hurts extraction accuracy more than model size. Always measure field-level accuracy on a labelled sample before running over tens of thousands of items.", "agent_training_hint": "Have an agent build a small human-review web UI over 100–200 sample cards/pages, refine your Pydantic schema on real errors, and — if you have tens of thousands of similar records — distil a frontier VLM's verified outputs into a 2B–4B open model.", "book_chapter": {"label": "Structured Information Extraction with VLMs", "href": "../patterns/structured-generation/vlm-structured-generation.html"}, "bucket": "Documents", "svg": "<svg viewBox=\"0 0 280 112\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\">\n  <rect x=\"14\" y=\"20\" width=\"98\" height=\"72\" rx=\"4\" fill=\"#FDF8EE\" stroke=\"#C8BFA9\" stroke-width=\"1.5\"/>\n  <line x1=\"14\" y1=\"36\" x2=\"112\" y2=\"36\" stroke=\"#E2B4A8\" stroke-width=\"1.2\"/>\n  <circle cx=\"63\" cy=\"82\" r=\"4\" fill=\"#FFFFFF\" stroke=\"#C8BFA9\" stroke-width=\"1.2\"/>\n  <text x=\"22\" y=\"31\" font-family=\"Georgia, serif\" font-size=\"8.5\" font-weight=\"700\" fill=\"#343A40\">MS. Sloane 3972<\/text>\n  <text x=\"22\" y=\"49\" font-family=\"Georgia, serif\" font-size=\"8\" font-style=\"italic\" fill=\"#6C757D\">Catalogue of Sir<\/text>\n  <text x=\"22\" y=\"61\" font-family=\"Georgia, serif\" font-size=\"8\" font-style=\"italic\" fill=\"#6C757D\">Hans Sloane, 1753<\/text>\n  <path d=\"M122 56H152M146 50L153 56L146 62\" stroke=\"#2761E3\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  <rect x=\"164\" y=\"14\" width=\"102\" height=\"84\" rx=\"4\" fill=\"#1F2937\"/>\n  <text x=\"173\" y=\"31\" font-family=\"ui-monospace, monospace\" font-size=\"8.5\" fill=\"#9CA3AF\">{<\/text>\n  <text x=\"179\" y=\"45\" font-family=\"ui-monospace, monospace\" font-size=\"8\" fill=\"#93C5FD\">\"ms_no\":<\/text>\n  <text x=\"221\" y=\"45\" font-family=\"ui-monospace, monospace\" font-size=\"8\" fill=\"#FDE68A\">\"3972\",<\/text>\n  <text x=\"179\" y=\"59\" font-family=\"ui-monospace, monospace\" font-size=\"8\" fill=\"#93C5FD\">\"name\":<\/text>\n  <text x=\"216\" y=\"59\" font-family=\"ui-monospace, monospace\" font-size=\"8\" fill=\"#FDE68A\">\"Sloane\",<\/text>\n  <text x=\"179\" y=\"73\" font-family=\"ui-monospace, monospace\" font-size=\"8\" fill=\"#93C5FD\">\"year\":<\/text>\n  <text x=\"216\" y=\"73\" font-family=\"ui-monospace, monospace\" font-size=\"8\" fill=\"#A5F3FC\">1753<\/text>\n  <text x=\"173\" y=\"87\" font-family=\"ui-monospace, monospace\" font-size=\"8.5\" fill=\"#9CA3AF\">}<\/text>\n<\/svg>"}, {"id": "decision-and-routing", "title": "Decision & Routing Models", "modality": "Document images & text", "hf_task_slugs": ["zero-shot-classification", "text-classification"], "summary": "Small, fast models that make a single concrete routing or triage decision — deciding which pipeline, model tier, or team an item should go to.", "glam_use_cases": ["Routing scanned pages: send clean printed pages to cheap fast OCR and escalate messy, degraded, or handwritten pages to a heavier VLM.", "Triage incoming reader enquiries, digitisation requests, or rights questions to the right department queue.", "Deciding whether a document matches a collection scope (e.g. scholarly monograph vs administrative form) before running expensive indexing."], "recommended_models": [{"repo_id": "fastino/GLiNER2.5-Decide", "size": "Compact encoder", "license": "Apache-2.0", "why": "Purpose-built zero-shot decision/routing encoder for text — define clear natural-language routing criteria without training data first.", "verified_date": "2026-12-08"}, {"repo_id": "davanstrien/ocr-decision-0.8b", "size": "0.8B", "license": "Apache-2.0", "why": "Worked GLAM example: tiny vision-language decision model trained to route document pages to the right OCR tier.", "verified_date": "2026-12-08"}, {"repo_id": "Qwen/Qwen3.5-0.8B", "size": "0.8B", "license": "Apache-2.0", "why": "Strong compact multimodal base to distil into a custom image-or-text decision model for your own workflow.", "verified_date": "2026-12-08"}], "glam_resources": [{"label": "small-models-for-glam organisation", "url": "https://huggingface.co/small-models-for-glam"}], "watch_outs": "Decision models only pay off when routing mistakes are asymmetric and measurable. Check calibration and false-negative rates (e.g. hard pages mistakenly sent to a weak OCR model) on a held-out sample before trusting automated routing.", "agent_training_hint": "Decision models are one of the highest-leverage targets for agent-driven distillation: have a coding agent sample a few hundred diverse items, collect labels via a frontier model + quick human audit UI, and fine-tune a 0.6B–0.8B model that runs for pennies per 1,000 items.", "book_chapter": {"label": "Distilling Models for Text Classification", "href": "../patterns/distillation.html"}, "bucket": "Documents", "svg": "<svg viewBox=\"0 0 280 112\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\">\n  <rect x=\"12\" y=\"34\" width=\"66\" height=\"44\" rx=\"4\" fill=\"#F5F1E8\" stroke=\"#C8BFA9\" stroke-width=\"1.5\"/>\n  <rect x=\"20\" y=\"44\" width=\"48\" height=\"4.5\" rx=\"1.5\" fill=\"#8C7E66\"/>\n  <rect x=\"20\" y=\"53\" width=\"42\" height=\"4\" rx=\"1.5\" fill=\"#B5AA95\"/>\n  <rect x=\"20\" y=\"61\" width=\"34\" height=\"4\" rx=\"1.5\" fill=\"#B5AA95\"/>\n  <path d=\"M80 56H98\" stroke=\"#2761E3\" stroke-width=\"1.8\" stroke-linecap=\"round\"/>\n  <polygon points=\"128,28 158,56 128,84 98,56\" fill=\"#EFF4FF\" stroke=\"#2761E3\" stroke-width=\"1.8\"/>\n  <text x=\"128\" y=\"53\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\" font-size=\"8\" font-weight=\"700\" fill=\"#1D4ED8\">0.8B<\/text>\n  <text x=\"128\" y=\"64\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\" font-size=\"7.5\" fill=\"#1D4ED8\">router<\/text>\n  <path d=\"M158 56H172V30H186M181 26L187 30L181 34\" stroke=\"#047857\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  <path d=\"M158 56H172V82H186M181 78L187 82L181 86\" stroke=\"#B45309\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  <rect x=\"190\" y=\"16\" width=\"78\" height=\"28\" rx=\"4\" fill=\"#ECFDF5\" stroke=\"#6EE7B7\" stroke-width=\"1.4\"/>\n  <text x=\"229\" y=\"29\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\" font-size=\"8\" font-weight=\"700\" fill=\"#065F46\">fast path<\/text>\n  <text x=\"229\" y=\"39\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\" font-size=\"7\" fill=\"#047857\">cheap / CPU<\/text>\n  <rect x=\"190\" y=\"68\" width=\"78\" height=\"28\" rx=\"4\" fill=\"#FFFBEB\" stroke=\"#FCD34D\" stroke-width=\"1.4\"/>\n  <text x=\"229\" y=\"81\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\" font-size=\"8\" font-weight=\"700\" fill=\"#92400E\">escalate<\/text>\n  <text x=\"229\" y=\"91\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\" font-size=\"7\" fill=\"#B45309\">VLM / human<\/text>\n<\/svg>"}, {"id": "image-classification", "title": "Image Classification & Pre-Filtering", "modality": "Images", "hf_task_slugs": ["image-classification"], "summary": "Sort images into fixed categories (blank vs content, illustrated vs text-only, cover vs interior page) in milliseconds on a CPU.", "glam_use_cases": ["Skipping blank backs of index cards or empty digitisation frames before paying for VLM extraction.", "Flagging which pages of digitised books contain illustrations, maps, or musical notation.", "Triaging conservation condition or scan quality (blurred, skewed, cut-off) across large batches."], "recommended_models": [{"repo_id": "small-models-for-glam/index-card-blank-detector", "size": "0.95M", "license": "CC-BY-4.0", "why": "Tiny MobileViT pre-filter (~26 ms/card on CPU) trained on BPL and NLS catalogue cards.", "verified_date": "2026-12-08"}, {"repo_id": "small-models-for-glam/historical-illustration-detector", "size": "Small vision backbone", "license": "Apache-2.0", "why": "Ready-to-test page-level classifier for spotting illustrated pages in historical books.", "verified_date": "2026-12-08"}], "glam_resources": [{"label": "small-models-for-glam organisation", "url": "https://huggingface.co/small-models-for-glam"}], "watch_outs": "Evaluate through the exact inference pipeline you will deploy — small image-preprocessing differences between training and inference can silently flip predictions on edge cases.", "agent_training_hint": "Ideal first project with a coding agent: combine cheap weak signals (ink density, existing metadata, or zero-shot VLM labels), inspect contact sheets of disagreements, and train a sub-10M vision backbone on a single GPU in minutes.", "book_chapter": {"label": "A Tiny Pre-Filter: Skipping Blank Cards", "href": "../patterns/index-card-classifier.html"}, "bucket": "Images", "svg": "<svg viewBox=\"0 0 280 112\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\">\n  <rect x=\"20\" y=\"16\" width=\"104\" height=\"64\" rx=\"4\" fill=\"#FAF5E9\" stroke=\"#CBD5E1\" stroke-width=\"1.5\"/>\n  <circle cx=\"72\" cy=\"69\" r=\"4.5\" fill=\"#FFFFFF\" stroke=\"#CBD5E1\" stroke-width=\"1.2\"/>\n  <rect x=\"40\" y=\"86\" width=\"64\" height=\"18\" rx=\"4\" fill=\"#F1F5F9\" stroke=\"#CBD5E1\"/>\n  <text x=\"72\" y=\"98\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\" font-size=\"8.5\" font-weight=\"600\" fill=\"#64748B\">blank · skip<\/text>\n  <rect x=\"156\" y=\"16\" width=\"104\" height=\"64\" rx=\"4\" fill=\"#FFFDF8\" stroke=\"#2761E3\" stroke-width=\"1.5\"/>\n  <line x1=\"156\" y1=\"30\" x2=\"260\" y2=\"30\" stroke=\"#93C5FD\" stroke-width=\"1\"/>\n  <rect x=\"166\" y=\"38\" width=\"62\" height=\"5\" rx=\"1.5\" fill=\"#343A40\"/>\n  <rect x=\"166\" y=\"48\" width=\"80\" height=\"4\" rx=\"1.5\" fill=\"#94A3B8\"/>\n  <rect x=\"166\" y=\"56\" width=\"52\" height=\"4\" rx=\"1.5\" fill=\"#94A3B8\"/>\n  <circle cx=\"208\" cy=\"69\" r=\"4.5\" fill=\"#FFFFFF\" stroke=\"#CBD5E1\" stroke-width=\"1.2\"/>\n  <rect x=\"168\" y=\"86\" width=\"80\" height=\"18\" rx=\"4\" fill=\"#EFF4FF\" stroke=\"#93C5FD\"/>\n  <text x=\"208\" y=\"98\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\" font-size=\"8.5\" font-weight=\"600\" fill=\"#1D4ED8\">content · keep<\/text>\n<\/svg>"}, {"id": "object-detection-and-segmentation", "title": "Object Detection & Layout Cropping", "modality": "Images", "hf_task_slugs": ["object-detection", "image-segmentation"], "summary": "Locate bounding boxes or precise masks around regions of interest — illustrations, photographs, individual cards, or page margins.", "glam_use_cases": ["Cropping individual catalogue cards out of multi-card scans or binder pages.", "Extracting illustrations, woodcuts, maps, and photographs from historical newspapers and books.", "Tightening uneven scanner borders and removing colour bars or rulers from digitised plates."], "recommended_models": [{"repo_id": "small-models-for-glam/britannica-illustration-detector-seg-v2", "size": "Compact detector", "license": "Apache-2.0", "why": "Permissively licensed illustration detector for historical printed pages.", "verified_date": "2026-12-08"}, {"repo_id": "small-models-for-glam/bl-crop-tighten-rfdetrseg-clip10", "size": "RF-DETR Seg", "license": "Apache-2.0", "why": "Segmentation candidate for tightening crops on historical book and plate scans.", "verified_date": "2026-12-08"}, {"repo_id": "small-models-for-glam/index-card-detector-v5", "size": "YOLO11", "license": "AGPL-3.0", "why": "Multi-collection archival index card detector (extended from the NLS baseline); note AGPL-3.0 licence.", "verified_date": "2026-12-08"}], "glam_resources": [{"label": "NLS archival index card detector (original baseline)", "url": "https://huggingface.co/NationalLibraryOfScotland/archival-index-card-detector"}], "watch_outs": "Check model licences carefully — Ultralytics YOLO fine-tunes typically inherit AGPL-3.0, while RF-DETR and DETR models are Apache-2.0. Always test on 'negative' pages (covers, blank pages, text-only pages) so the detector does not fire on noise.", "agent_training_hint": "Start from an existing community detector rather than labelling from scratch: ask an agent to run it on your collection, generate visual contact sheets of missed boxes and false positives, and fine-tune with 50–150 corrected examples plus hard negatives.", "book_chapter": {"label": "Extending a Community Model", "href": "../patterns/extending-a-community-model.html"}, "bucket": "Images", "svg": "<svg viewBox=\"0 0 280 112\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\">\n  <rect x=\"34\" y=\"10\" width=\"212\" height=\"92\" rx=\"4\" fill=\"#FAF6EE\" stroke=\"#C8BFA9\" stroke-width=\"1.5\"/>\n  <rect x=\"46\" y=\"20\" width=\"76\" height=\"5\" rx=\"1.5\" fill=\"#B5AA95\"/>\n  <rect x=\"46\" y=\"29\" width=\"70\" height=\"5\" rx=\"1.5\" fill=\"#B5AA95\"/>\n  <rect x=\"46\" y=\"38\" width=\"74\" height=\"5\" rx=\"1.5\" fill=\"#B5AA95\"/>\n  <rect x=\"46\" y=\"50\" width=\"76\" height=\"42\" rx=\"2\" fill=\"#E6DEC8\"/>\n  <path d=\"M54 84L70 64L84 76L96 62L114 84H54Z\" fill=\"#A6977B\"/>\n  <circle cx=\"67\" cy=\"60\" r=\"5\" fill=\"#C4B59B\"/>\n  <rect x=\"43\" y=\"47\" width=\"82\" height=\"48\" rx=\"2\" stroke=\"#2761E3\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/>\n  <rect x=\"43\" y=\"34\" width=\"66\" height=\"14\" rx=\"2\" fill=\"#2761E3\"/>\n  <text x=\"48\" y=\"44\" font-family=\"ui-monospace, monospace\" font-size=\"8\" font-weight=\"700\" fill=\"#FFFFFF\">plate 0.96<\/text>\n  <rect x=\"138\" y=\"20\" width=\"94\" height=\"5\" rx=\"1.5\" fill=\"#B5AA95\"/>\n  <rect x=\"138\" y=\"29\" width=\"84\" height=\"5\" rx=\"1.5\" fill=\"#B5AA95\"/>\n  <rect x=\"138\" y=\"41\" width=\"92\" height=\"45\" rx=\"2\" fill=\"#E6DEC8\"/>\n  <ellipse cx=\"184\" cy=\"63\" rx=\"26\" ry=\"15\" stroke=\"#8C7E66\" stroke-width=\"1.5\" fill=\"#F5EFE2\"/>\n  <path d=\"M164 64C174 56 194 56 204 64\" stroke=\"#8C7E66\" stroke-width=\"1.2\"/>\n  <rect x=\"135\" y=\"38\" width=\"98\" height=\"51\" rx=\"2\" stroke=\"#0F766E\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/>\n  <rect x=\"172\" y=\"25\" width=\"61\" height=\"14\" rx=\"2\" fill=\"#0F766E\"/>\n  <text x=\"177\" y=\"35\" font-family=\"ui-monospace, monospace\" font-size=\"8\" font-weight=\"700\" fill=\"#FFFFFF\">map 0.92<\/text>\n<\/svg>"}, {"id": "text-and-zero-shot-classification", "title": "Text & Zero-Shot Classification", "modality": "Text", "hf_task_slugs": ["text-classification", "zero-shot-classification"], "summary": "Assign subject terms, genres, or quality flags to catalogue descriptions and records without paying LLM-per-row costs.", "glam_use_cases": ["Suggesting controlled-vocabulary style, genre, or subject tags from free-text descriptions.", "Flagging incomplete, noisy, or low-confidence legacy metadata records for curator review.", "Sorting digitised correspondence, pamphlets, or clippings into broad topical buckets."], "recommended_models": [{"repo_id": "fastino/gliner2.5-base-v1", "size": "Base encoder", "license": "Apache-2.0", "why": "Zero-shot and multi-task encoder worth testing when you want to start from label descriptions before building a large training set.", "verified_date": "2026-12-08"}, {"repo_id": "answerdotai/ModernBERT-base", "size": "149M", "license": "Apache-2.0", "why": "Fast, long-context (8k tokens) encoder backbone to fine-tune once you have labelled examples.", "verified_date": "2026-12-08"}, {"repo_id": "small-models-for-glam/cultural_heritage_metadata_accuracy", "size": "Small encoder", "license": "MIT", "why": "Worked GLAM example scoring cultural heritage metadata quality.", "verified_date": "2026-12-08"}], "glam_resources": [{"label": "National Gallery style classification dataset", "url": "https://huggingface.co/datasets/wrmthorne/National_Gallery_style_classification"}], "watch_outs": "Start even simpler if you have labelled data: TF-IDF + logistic regression takes seconds to train and lets you inspect which words drive predictions (catching shortcuts like artist names standing in for style). Report macro F1 alongside accuracy on imbalanced vocabularies.", "agent_training_hint": "Ask a coding agent to train a TF-IDF + logistic regression baseline first, inspect the top weighted words for shortcut learning, and only step up to ModernBERT fine-tuning once you have a clean held-out split.", "book_chapter": {"label": "Classical AI", "href": "../patterns/classical-ai.html"}, "bucket": "Text", "svg": "<svg viewBox=\"0 0 280 112\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\">\n  <rect x=\"14\" y=\"18\" width=\"130\" height=\"76\" rx=\"4\" fill=\"#FFFFFF\" stroke=\"#CED4DA\" stroke-width=\"1.5\"/>\n  <text x=\"24\" y=\"36\" font-family=\"Georgia, serif\" font-size=\"8.5\" fill=\"#343A40\">“An elderly man seated<\/text>\n  <text x=\"24\" y=\"49\" font-family=\"Georgia, serif\" font-size=\"8.5\" fill=\"#343A40\">before a dramatic sunlit<\/text>\n  <text x=\"24\" y=\"62\" font-family=\"Georgia, serif\" font-size=\"8.5\" fill=\"#343A40\">landscape with rich<\/text>\n  <text x=\"24\" y=\"75\" font-family=\"Georgia, serif\" font-size=\"8.5\" fill=\"#343A40\">chiaroscuro drapery…”<\/text>\n  <path d=\"M150 56H172M167 51L173 56L167 61\" stroke=\"#2761E3\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  <rect x=\"180\" y=\"22\" width=\"86\" height=\"20\" rx=\"4\" fill=\"#EFF4FF\" stroke=\"#2761E3\" stroke-width=\"1.4\"/>\n  <text x=\"223\" y=\"35\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\" font-size=\"9\" font-weight=\"600\" fill=\"#1D4ED8\">Baroque · 0.89<\/text>\n  <rect x=\"180\" y=\"48\" width=\"86\" height=\"20\" rx=\"4\" fill=\"#F8F9FA\" stroke=\"#CED4DA\"/>\n  <text x=\"223\" y=\"61\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\" font-size=\"9\" fill=\"#495057\">Portrait · 0.74<\/text>\n  <rect x=\"180\" y=\"74\" width=\"86\" height=\"20\" rx=\"4\" fill=\"#F8F9FA\" stroke=\"#E9ECEF\"/>\n  <text x=\"223\" y=\"87\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\" font-size=\"9\" fill=\"#ADB5BD\">Gothic · 0.04<\/text>\n<\/svg>"}, {"id": "ner-and-pii", "title": "Named Entity Recognition & PII Screening", "modality": "Text", "hf_task_slugs": ["token-classification"], "summary": "Spot people, places, organisations, dates, shelfmarks, or sensitive personal data (PII) inside OCR text, finding aids, and born-digital archives.", "glam_use_cases": ["Indexing personal names, locations, and institutions across digitised newspapers and correspondence.", "Pre-screening born-digital email archives and modern records for personal data before opening access.", "Extracting structured entities from unstructured archival scope-and-content notes."], "recommended_models": [{"repo_id": "fastino/gliner2.5-multi-v1", "size": "Compact encoder", "license": "Apache-2.0", "why": "Multilingual zero-shot NER — pass your own GLAM entity types (e.g. shelfmark, printer, parish) without retraining.", "verified_date": "2026-12-08"}, {"repo_id": "fastino/gliner2-privacy-filter-PII-multi", "size": "Compact encoder", "license": "Apache-2.0", "why": "Multilingual PII detector worth testing for sensitivity-review triage on modern born-digital collections.", "verified_date": "2026-12-08"}], "glam_resources": [{"label": "BigLAM datasets on Hugging Face", "url": "https://huggingface.co/biglam"}], "watch_outs": "OCR noise (broken hyphens, historical spelling variants, long-s) degrades off-the-shelf NER quickly. For sensitivity/PII review, treat model output as triage that surfaces candidates for archivists — never as a sole gate for public release.", "agent_training_hint": "Zero-shot GLiNER gets you moving immediately; when domain entities (e.g. historical printers or local place names) miss, have an agent collect disagreements between two models for quick human correction and fine-tune a small NER checkpoint.", "book_chapter": null, "bucket": "Text", "svg": "<svg viewBox=\"0 0 280 112\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\">\n  <rect x=\"16\" y=\"14\" width=\"248\" height=\"84\" rx=\"4\" fill=\"#FFFFFF\" stroke=\"#CED4DA\" stroke-width=\"1.5\"/>\n  <text x=\"28\" y=\"38\" font-family=\"Georgia, serif\" font-size=\"10\" fill=\"#343A40\">Letter from<\/text>\n  <rect x=\"86\" y=\"25\" width=\"78\" height=\"18\" rx=\"3\" fill=\"#DBEAFE\"/>\n  <text x=\"91\" y=\"38\" font-family=\"Georgia, serif\" font-size=\"10\" font-weight=\"600\" fill=\"#1E40AF\">Mary Grant<\/text>\n  <text x=\"169\" y=\"38\" font-family=\"Georgia, serif\" font-size=\"10\" fill=\"#343A40\">in<\/text>\n  <rect x=\"182\" y=\"25\" width=\"66\" height=\"18\" rx=\"3\" fill=\"#DCFCE7\"/>\n  <text x=\"188\" y=\"38\" font-family=\"Georgia, serif\" font-size=\"10\" font-weight=\"600\" fill=\"#166534\">Edinburgh<\/text>\n  <text x=\"28\" y=\"64\" font-family=\"Georgia, serif\" font-size=\"10\" fill=\"#343A40\">on<\/text>\n  <rect x=\"44\" y=\"51\" width=\"64\" height=\"18\" rx=\"3\" fill=\"#FEF3C7\"/>\n  <text x=\"49\" y=\"64\" font-family=\"Georgia, serif\" font-size=\"10\" font-weight=\"600\" fill=\"#92400E\">14 May 1984<\/text>\n  <text x=\"113\" y=\"64\" font-family=\"Georgia, serif\" font-size=\"10\" fill=\"#343A40\">· tel<\/text>\n  <rect x=\"138\" y=\"51\" width=\"96\" height=\"18\" rx=\"3\" fill=\"#FEE2E2\"/>\n  <text x=\"144\" y=\"64\" font-family=\"ui-monospace, monospace\" font-size=\"9\" font-weight=\"600\" fill=\"#991B1B\">[PII: phone]<\/text>\n  <rect x=\"28\" y=\"76\" width=\"38\" height=\"14\" rx=\"3\" fill=\"#DBEAFE\"/>\n  <text x=\"47\" y=\"86\" text-anchor=\"middle\" font-family=\"ui-monospace, monospace\" font-size=\"7.5\" font-weight=\"700\" fill=\"#1E40AF\">PER<\/text>\n  <rect x=\"72\" y=\"76\" width=\"38\" height=\"14\" rx=\"3\" fill=\"#DCFCE7\"/>\n  <text x=\"91\" y=\"86\" text-anchor=\"middle\" font-family=\"ui-monospace, monospace\" font-size=\"7.5\" font-weight=\"700\" fill=\"#166534\">LOC<\/text>\n  <rect x=\"116\" y=\"76\" width=\"42\" height=\"14\" rx=\"3\" fill=\"#FEF3C7\"/>\n  <text x=\"137\" y=\"86\" text-anchor=\"middle\" font-family=\"ui-monospace, monospace\" font-size=\"7.5\" font-weight=\"700\" fill=\"#92400E\">DATE<\/text>\n  <rect x=\"164\" y=\"76\" width=\"40\" height=\"14\" rx=\"3\" fill=\"#FEE2E2\"/>\n  <text x=\"184\" y=\"86\" text-anchor=\"middle\" font-family=\"ui-monospace, monospace\" font-size=\"7.5\" font-weight=\"700\" fill=\"#991B1B\">PII<\/text>\n<\/svg>"}, {"id": "embeddings-and-semantic-search", "title": "Embeddings & Semantic Search", "modality": "Text", "hf_task_slugs": ["feature-extraction", "sentence-similarity"], "summary": "Turn catalogue records, finding aids, or page chunks into vectors so readers can search by meaning across differing cataloguing conventions and languages.", "glam_use_cases": ["Cross-lingual discovery across multilingual collections where keyword search misses synonyms or translations.", "Finding related items, duplicate records, or candidate authority-file matches across collections.", "Pairing semantic retrieval with traditional keyword (BM25) search for hybrid discovery."], "recommended_models": [{"repo_id": "BAAI/bge-m3", "size": "568M", "license": "MIT", "why": "Proven multilingual dense + sparse hybrid embedder covering 100+ languages up to 8k tokens.", "verified_date": "2026-12-08"}, {"repo_id": "Qwen/Qwen3-Embedding-0.6B", "size": "0.6B", "license": "Apache-2.0", "why": "Compact, high-scoring multilingual embedding candidate that stays lightweight to host.", "verified_date": "2026-12-08"}, {"repo_id": "google/embeddinggemma-2", "size": "Compact encoder", "license": "Apache-2.0", "why": "Apache-2.0 successor in the EmbeddingGemma line for fast local or CPU indexing.", "verified_date": "2026-12-08"}], "glam_resources": [], "watch_outs": "Pure semantic search is bad at exact identifiers (shelfmarks, call numbers, rare personal names). Always combine embeddings with keyword/BM25 search rather than replacing catalogue search.", "agent_training_hint": "Rarely needs custom training at MVP stage — focus agent time on writing a small retrieval benchmark (20–50 real reference queries + expected catalogue records) so you can compare 2–3 off-the-shelf embedders and hybrid BM25 weights empirically.", "book_chapter": {"label": "Semantic Search", "href": "../patterns/semantic-search.html"}, "bucket": "Text", "svg": "<svg viewBox=\"0 0 280 112\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\">\n  <rect x=\"16\" y=\"12\" width=\"248\" height=\"88\" rx=\"4\" fill=\"#FFFFFF\" stroke=\"#CED4DA\" stroke-width=\"1.5\"/>\n  <circle cx=\"96\" cy=\"54\" r=\"34\" fill=\"#EFF4FF\" stroke=\"#93C5FD\" stroke-dasharray=\"3 3\"/>\n  <line x1=\"92\" y1=\"52\" x2=\"72\" y2=\"38\" stroke=\"#2761E3\" stroke-width=\"1.2\"/>\n  <line x1=\"92\" y1=\"52\" x2=\"116\" y2=\"42\" stroke=\"#2761E3\" stroke-width=\"1.2\"/>\n  <line x1=\"92\" y1=\"52\" x2=\"86\" y2=\"74\" stroke=\"#2761E3\" stroke-width=\"1.2\"/>\n  <circle cx=\"92\" cy=\"52\" r=\"5\" fill=\"#2761E3\"/>\n  <circle cx=\"72\" cy=\"38\" r=\"4\" fill=\"#60A5FA\"/>\n  <circle cx=\"116\" cy=\"42\" r=\"4\" fill=\"#60A5FA\"/>\n  <circle cx=\"86\" cy=\"74\" r=\"4\" fill=\"#60A5FA\"/>\n  <circle cx=\"212\" cy=\"34\" r=\"4\" fill=\"#CED4DA\"/>\n  <circle cx=\"228\" cy=\"72\" r=\"4\" fill=\"#CED4DA\"/>\n  <circle cx=\"192\" cy=\"78\" r=\"4\" fill=\"#CED4DA\"/>\n  <text x=\"28\" y=\"30\" font-family=\"system-ui, sans-serif\" font-size=\"8\" font-weight=\"600\" fill=\"#1D4ED8\">“whaling logs”<\/text>\n  <text x=\"124\" y=\"45\" font-family=\"system-ui, sans-serif\" font-size=\"7.5\" fill=\"#2761E3\">Arctic voyages<\/text>\n  <text x=\"100\" y=\"79\" font-family=\"system-ui, sans-serif\" font-size=\"7.5\" fill=\"#2761E3\">journaux de baleiniers<\/text>\n  <text x=\"200\" y=\"26\" font-family=\"system-ui, sans-serif\" font-size=\"7.5\" fill=\"#868E96\">botany<\/text>\n<\/svg>"}, {"id": "audio-transcription", "title": "Audio & Oral History Transcription", "modality": "Audio", "hf_task_slugs": ["automatic-speech-recognition"], "summary": "Transcribe oral histories, lectures, radio broadcasts, and AV holdings with word-level timestamps so audio collections become searchable.", "glam_use_cases": ["Creating searchable draft transcripts and subtitles (.srt) for oral history interviews.", "Generating time-aligned transcripts to help archivists index long uncatalogued AV tapes.", "Running batch transcription on-premise for restricted or sensitive recordings that cannot leave institutional networks."], "recommended_models": [{"repo_id": "CohereLabs/cohere-transcribe-2.0", "size": "2.15B", "license": "Apache-2.0", "why": "Strong multilingual ASR with word-level timestamps and clean/verbatim modes; holds up better than tiny models on noisy archival audio.", "verified_date": "2026-12-08"}, {"repo_id": "openai/whisper-large-v3-turbo", "size": "809M", "license": "MIT", "why": "Broad language coverage (~99 languages), fast inference, and mature local/CPU ecosystem (whisper.cpp, faster-whisper).", "verified_date": "2026-12-08"}, {"repo_id": "CohereLabs/cohere-transcribe-2.0-nano", "size": "456M", "license": "Apache-2.0", "why": "Very fast lightweight candidate for clean speech recordings (test carefully on noisy archival tape before choosing over the 2B tier).", "verified_date": "2026-12-08"}], "glam_resources": [], "watch_outs": "Tiny ASR models can silently skip long stretches of noisy historical recordings (tape hiss, static, distant microphones). Always spot-check the opening and noisiest sections of real archival audio, and treat transcripts as discovery aids unless human-proofread.", "agent_training_hint": "Start by having a coding agent run 2–3 open ASR models on 5–10 minutes of your noisiest real recordings and compare word error rate + skipped openings. Only consider LoRA fine-tuning if you have strong regional accents or specialist terminology and several hours of verified transcripts.", "book_chapter": null, "bucket": "Audio", "svg": "<svg viewBox=\"0 0 280 112\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\">\n  <rect x=\"14\" y=\"22\" width=\"98\" height=\"68\" rx=\"4\" fill=\"#EFF4FF\" stroke=\"#93C5FD\" stroke-width=\"1.5\"/>\n  <g stroke=\"#2761E3\" stroke-width=\"3\" stroke-linecap=\"round\">\n    <line x1=\"26\" y1=\"50\" x2=\"26\" y2=\"62\"/>\n    <line x1=\"34\" y1=\"42\" x2=\"34\" y2=\"70\"/>\n    <line x1=\"42\" y1=\"34\" x2=\"42\" y2=\"78\"/>\n    <line x1=\"50\" y1=\"46\" x2=\"50\" y2=\"66\"/>\n    <line x1=\"58\" y1=\"30\" x2=\"58\" y2=\"82\"/>\n    <line x1=\"66\" y1=\"40\" x2=\"66\" y2=\"72\"/>\n    <line x1=\"74\" y1=\"48\" x2=\"74\" y2=\"64\"/>\n    <line x1=\"82\" y1=\"36\" x2=\"82\" y2=\"76\"/>\n    <line x1=\"90\" y1=\"44\" x2=\"90\" y2=\"68\"/>\n    <line x1=\"98\" y1=\"51\" x2=\"98\" y2=\"61\"/>\n  <\/g>\n  <path d=\"M122 56H148M142 50L149 56L142 62\" stroke=\"#2761E3\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  <rect x=\"158\" y=\"16\" width=\"108\" height=\"80\" rx=\"4\" fill=\"#FFFFFF\" stroke=\"#CED4DA\" stroke-width=\"1.5\"/>\n  <text x=\"167\" y=\"34\" font-family=\"ui-monospace, monospace\" font-size=\"7.5\" font-weight=\"700\" fill=\"#2761E3\">00:14<\/text>\n  <text x=\"196\" y=\"34\" font-family=\"system-ui, sans-serif\" font-size=\"8\" fill=\"#343A40\">We started<\/text>\n  <text x=\"167\" y=\"47\" font-family=\"system-ui, sans-serif\" font-size=\"8\" fill=\"#343A40\">recording oral histories<\/text>\n  <text x=\"167\" y=\"64\" font-family=\"ui-monospace, monospace\" font-size=\"7.5\" font-weight=\"700\" fill=\"#2761E3\">00:21<\/text>\n  <text x=\"196\" y=\"64\" font-family=\"system-ui, sans-serif\" font-size=\"8\" fill=\"#343A40\">in the north<\/text>\n  <text x=\"167\" y=\"77\" font-family=\"system-ui, sans-serif\" font-size=\"8\" fill=\"#343A40\">harbour in 1978…<\/text>\n<\/svg>"}]};
-  const PERMISSIVE = new Set(["apache-2.0", "mit", "cc-by-4.0"]);
+  const DATA = {"last_reviewed": "2026-12-08", "tasks": [{"id": "ocr-and-layout", "title": "OCR & Layout Extraction", "modality": "Document images", "hf_task_slugs": ["image-text-to-text"], "summary": "Turn scanned books, newspapers, letters, and archival pages into structured Markdown or HTML while preserving columns, tables, and reading order.", "glam_use_cases": ["Re-OCRing legacy historical print and newspapers where older engines scramble multi-column layouts.", "Converting typed transcriptions, finding aids, and administrative records into clean Markdown for search and RAG.", "Extracting tables from historical directories, statistical reports, and catalogues."], "recommended_models": [{"repo_id": "lightonai/LightOnOCR-3-0.8B", "size": "0.85B", "license": "Apache-2.0", "why": "Fast, low-cost candidate to test on typed and clean printed pages; runs comfortably on a single modest GPU.", "verified_date": "2026-12-08"}, {"repo_id": "tiiuae/Falcon-OCR", "size": "270M", "license": "Apache-2.0", "why": "Very compact OCR candidate (~270M params) worth testing when CPU speed or high throughput on printed historical pages matters.", "verified_date": "2026-12-08"}, {"repo_id": "PaddlePaddle/PaddleOCR-VL-1.8", "size": "0.96B", "license": "Apache-2.0", "why": "Strong on historical print, multi-column layouts, and multilingual/Latin pages.", "verified_date": "2026-12-08"}, {"repo_id": "ibm-granite/granite-docling-v2-2b", "size": "2B", "license": "Apache-2.0", "why": "Good candidate when structured document layout tags and downstream parsing matter.", "verified_date": "2026-12-08"}, {"repo_id": "lightonai/LightOnOCR-3-4B", "size": "4B", "license": "Apache-2.0", "why": "Step-up candidate when the 0.8B tier struggles on noisier scans or cursive handwriting.", "verified_date": "2026-12-08"}], "glam_resources": [{"label": "BHL Historical OCR Leaderboard", "url": "https://huggingface.co/spaces/finebooks/bhl-ocr-leaderboard"}, {"label": "BigLAM datasets on Hugging Face", "url": "https://huggingface.co/biglam"}], "watch_outs": "Model rankings flip depending on material — always run 2–3 models on a small sample of your own scans first. Small general OCR VLMs still hit a steep cliff on medieval paleography and heavy abbreviations, where dedicated HTR tools (such as Kraken with CATMuS Medieval) remain much more reliable.", "agent_training_hint": "Usually you should evaluate off-the-shelf OCR models before fine-tuning. If your collection has a distinctive script or house typography and you have even 200–500 aligned page transcriptions, a coding agent can align image/text pairs, check for leakage, and run a LoRA fine-tune on a 0.8B–4B VLM in a single GPU job.", "book_chapter": {"label": "VLM-Based OCR", "href": "../patterns/vlm-ocr.html"}, "bucket": "Documents", "svg": "<svg viewBox=\"0 0 280 112\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\">\n  <rect x=\"14\" y=\"14\" width=\"96\" height=\"84\" rx=\"4\" fill=\"#F5F1E8\" stroke=\"#C8BFA9\" stroke-width=\"1.5\"/>\n  <rect x=\"24\" y=\"24\" width=\"76\" height=\"8\" rx=\"2\" fill=\"#8C7E66\"/>\n  <rect x=\"24\" y=\"39\" width=\"34\" height=\"5\" rx=\"1.5\" fill=\"#B5AA95\"/>\n  <rect x=\"24\" y=\"48\" width=\"34\" height=\"5\" rx=\"1.5\" fill=\"#B5AA95\"/>\n  <rect x=\"24\" y=\"57\" width=\"28\" height=\"5\" rx=\"1.5\" fill=\"#B5AA95\"/>\n  <rect x=\"24\" y=\"68\" width=\"34\" height=\"19\" rx=\"2\" fill=\"#DDD4C3\" stroke=\"#B5AA95\"/>\n  <rect x=\"64\" y=\"39\" width=\"36\" height=\"5\" rx=\"1.5\" fill=\"#B5AA95\"/>\n  <rect x=\"64\" y=\"48\" width=\"36\" height=\"5\" rx=\"1.5\" fill=\"#B5AA95\"/>\n  <rect x=\"64\" y=\"57\" width=\"30\" height=\"5\" rx=\"1.5\" fill=\"#B5AA95\"/>\n  <rect x=\"64\" y=\"68\" width=\"36\" height=\"5\" rx=\"1.5\" fill=\"#B5AA95\"/>\n  <rect x=\"64\" y=\"77\" width=\"26\" height=\"5\" rx=\"1.5\" fill=\"#B5AA95\"/>\n  <path d=\"M122 56H152M146 50L153 56L146 62\" stroke=\"#2761E3\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  <rect x=\"166\" y=\"14\" width=\"100\" height=\"84\" rx=\"4\" fill=\"#FFFFFF\" stroke=\"#2761E3\" stroke-width=\"1.5\"/>\n  <text x=\"176\" y=\"33\" font-family=\"ui-monospace, monospace\" font-size=\"10\" font-weight=\"700\" fill=\"#2761E3\"># Heading<\/text>\n  <text x=\"176\" y=\"49\" font-family=\"ui-monospace, monospace\" font-size=\"8.5\" fill=\"#343A40\">Column 1 text...<\/text>\n  <text x=\"176\" y=\"62\" font-family=\"ui-monospace, monospace\" font-size=\"8.5\" fill=\"#343A40\">Column 2 text...<\/text>\n  <rect x=\"176\" y=\"71\" width=\"78\" height=\"17\" rx=\"2\" fill=\"#EFF4FF\" stroke=\"#BFDBFE\"/>\n  <text x=\"181\" y=\"83\" font-family=\"ui-monospace, monospace\" font-size=\"8\" fill=\"#1D4ED8\">| Year | Count |<\/text>\n<\/svg>"}, {"id": "structured-extraction", "title": "Structured Information Extraction", "modality": "Document images & text", "hf_task_slugs": ["image-text-to-text", "image-to-text"], "summary": "Extract specific fields (shelfmark, author, date, place, subject) directly into a strict JSON schema rather than dumping raw text.", "glam_use_cases": ["Turning scanned manuscript index cards into catalogue records with validated fields.", "Pulling title, publisher, year, and ISBN from born-digital PDFs and title pages.", "Parsing standardised museum accession registers, shipping manifests, or herbarium labels."], "recommended_models": [{"repo_id": "numind/NuExtract3", "size": "4B", "license": "Apache-2.0", "why": "Purpose-built for schema-constrained extraction from images and text; works best with flat schemas.", "verified_date": "2026-12-08"}, {"repo_id": "Qwen/Qwen3-VL-8B-Instruct", "size": "8B", "license": "Apache-2.0", "why": "Strong general vision-language candidate when you need structured JSON across messy layouts.", "verified_date": "2026-12-08"}, {"repo_id": "small-models-for-glam/index-card-extractor-4b-v0.1", "size": "4B", "license": "Apache-2.0", "why": "GLAM-tuned example showing how a small specialist model can replace larger general VLMs on catalogue cards.", "verified_date": "2026-12-08"}], "glam_resources": [{"label": "small-models-for-glam organisation", "url": "https://huggingface.co/small-models-for-glam"}], "watch_outs": "Keep schemas flat where possible — deeply nested JSON hurts extraction accuracy more than model size. Always measure field-level accuracy on a labelled sample before running over tens of thousands of items.", "agent_training_hint": "Have an agent build a small human-review web UI over 100–200 sample cards/pages, refine your Pydantic schema on real errors, and — if you have tens of thousands of similar records — distil a frontier VLM's verified outputs into a 2B–4B open model.", "book_chapter": {"label": "Structured Information Extraction with VLMs", "href": "../patterns/structured-generation/vlm-structured-generation.html"}, "bucket": "Documents", "svg": "<svg viewBox=\"0 0 280 112\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\">\n  <rect x=\"14\" y=\"20\" width=\"98\" height=\"72\" rx=\"4\" fill=\"#FDF8EE\" stroke=\"#C8BFA9\" stroke-width=\"1.5\"/>\n  <line x1=\"14\" y1=\"36\" x2=\"112\" y2=\"36\" stroke=\"#E2B4A8\" stroke-width=\"1.2\"/>\n  <circle cx=\"63\" cy=\"82\" r=\"4\" fill=\"#FFFFFF\" stroke=\"#C8BFA9\" stroke-width=\"1.2\"/>\n  <text x=\"22\" y=\"31\" font-family=\"Georgia, serif\" font-size=\"8.5\" font-weight=\"700\" fill=\"#343A40\">MS. Sloane 3972<\/text>\n  <text x=\"22\" y=\"49\" font-family=\"Georgia, serif\" font-size=\"8\" font-style=\"italic\" fill=\"#6C757D\">Catalogue of Sir<\/text>\n  <text x=\"22\" y=\"61\" font-family=\"Georgia, serif\" font-size=\"8\" font-style=\"italic\" fill=\"#6C757D\">Hans Sloane, 1753<\/text>\n  <path d=\"M122 56H152M146 50L153 56L146 62\" stroke=\"#2761E3\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  <rect x=\"164\" y=\"14\" width=\"102\" height=\"84\" rx=\"4\" fill=\"#1F2937\"/>\n  <text x=\"173\" y=\"31\" font-family=\"ui-monospace, monospace\" font-size=\"8.5\" fill=\"#9CA3AF\">{<\/text>\n  <text x=\"179\" y=\"45\" font-family=\"ui-monospace, monospace\" font-size=\"8\" fill=\"#93C5FD\">\"ms_no\":<\/text>\n  <text x=\"221\" y=\"45\" font-family=\"ui-monospace, monospace\" font-size=\"8\" fill=\"#FDE68A\">\"3972\",<\/text>\n  <text x=\"179\" y=\"59\" font-family=\"ui-monospace, monospace\" font-size=\"8\" fill=\"#93C5FD\">\"name\":<\/text>\n  <text x=\"216\" y=\"59\" font-family=\"ui-monospace, monospace\" font-size=\"8\" fill=\"#FDE68A\">\"Sloane\",<\/text>\n  <text x=\"179\" y=\"73\" font-family=\"ui-monospace, monospace\" font-size=\"8\" fill=\"#93C5FD\">\"year\":<\/text>\n  <text x=\"216\" y=\"73\" font-family=\"ui-monospace, monospace\" font-size=\"8\" fill=\"#A5F3FC\">1753<\/text>\n  <text x=\"173\" y=\"87\" font-family=\"ui-monospace, monospace\" font-size=\"8.5\" fill=\"#9CA3AF\">}<\/text>\n<\/svg>"}, {"id": "decision-and-routing", "title": "Decision & Routing Models", "modality": "Document images & text", "hf_task_slugs": ["zero-shot-classification", "text-classification"], "summary": "Small, fast models that make a single concrete routing or triage decision — deciding which pipeline, model tier, or team an item should go to.", "glam_use_cases": ["Routing scanned pages: send clean printed pages to cheap fast OCR and escalate messy, degraded, or handwritten pages to a heavier VLM.", "Triage incoming reader enquiries, digitisation requests, or rights questions to the right department queue.", "Deciding whether a document matches a collection scope (e.g. scholarly monograph vs administrative form) before running expensive indexing."], "recommended_models": [{"repo_id": "fastino/GLiNER2.5-Decide", "size": "Compact encoder", "license": "Apache-2.0", "why": "Purpose-built zero-shot decision/routing encoder for text — define clear natural-language routing criteria without training data first.", "verified_date": "2026-12-08"}, {"repo_id": "davanstrien/ocr-decision-0.8b", "size": "0.8B", "license": "Apache-2.0", "why": "Worked GLAM example: tiny vision-language decision model trained to route document pages to the right OCR tier.", "verified_date": "2026-12-08"}, {"repo_id": "Qwen/Qwen3.5-0.8B", "size": "0.8B", "license": "Apache-2.0", "why": "Strong compact multimodal base to distil into a custom image-or-text decision model for your own workflow.", "verified_date": "2026-12-08"}], "glam_resources": [{"label": "small-models-for-glam organisation", "url": "https://huggingface.co/small-models-for-glam"}], "watch_outs": "Decision models only pay off when routing mistakes are asymmetric and measurable. Check calibration and false-negative rates (e.g. hard pages mistakenly sent to a weak OCR model) on a held-out sample before trusting automated routing.", "agent_training_hint": "Decision models are one of the highest-leverage targets for agent-driven distillation: have a coding agent sample a few hundred diverse items, collect labels via a frontier model + quick human audit UI, and fine-tune a 0.6B–0.8B model that runs for pennies per 1,000 items.", "book_chapter": {"label": "Distilling Models for Text Classification", "href": "../patterns/distillation.html"}, "bucket": "Documents", "svg": "<svg viewBox=\"0 0 280 112\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\">\n  <rect x=\"12\" y=\"34\" width=\"66\" height=\"44\" rx=\"4\" fill=\"#F5F1E8\" stroke=\"#C8BFA9\" stroke-width=\"1.5\"/>\n  <rect x=\"20\" y=\"44\" width=\"48\" height=\"4.5\" rx=\"1.5\" fill=\"#8C7E66\"/>\n  <rect x=\"20\" y=\"53\" width=\"42\" height=\"4\" rx=\"1.5\" fill=\"#B5AA95\"/>\n  <rect x=\"20\" y=\"61\" width=\"34\" height=\"4\" rx=\"1.5\" fill=\"#B5AA95\"/>\n  <path d=\"M80 56H98\" stroke=\"#2761E3\" stroke-width=\"1.8\" stroke-linecap=\"round\"/>\n  <polygon points=\"128,28 158,56 128,84 98,56\" fill=\"#EFF4FF\" stroke=\"#2761E3\" stroke-width=\"1.8\"/>\n  <text x=\"128\" y=\"53\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\" font-size=\"8\" font-weight=\"700\" fill=\"#1D4ED8\">0.8B<\/text>\n  <text x=\"128\" y=\"64\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\" font-size=\"7.5\" fill=\"#1D4ED8\">router<\/text>\n  <path d=\"M158 56H172V30H186M181 26L187 30L181 34\" stroke=\"#047857\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  <path d=\"M158 56H172V82H186M181 78L187 82L181 86\" stroke=\"#B45309\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  <rect x=\"190\" y=\"16\" width=\"78\" height=\"28\" rx=\"4\" fill=\"#ECFDF5\" stroke=\"#6EE7B7\" stroke-width=\"1.4\"/>\n  <text x=\"229\" y=\"29\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\" font-size=\"8\" font-weight=\"700\" fill=\"#065F46\">fast path<\/text>\n  <text x=\"229\" y=\"39\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\" font-size=\"7\" fill=\"#047857\">cheap / CPU<\/text>\n  <rect x=\"190\" y=\"68\" width=\"78\" height=\"28\" rx=\"4\" fill=\"#FFFBEB\" stroke=\"#FCD34D\" stroke-width=\"1.4\"/>\n  <text x=\"229\" y=\"81\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\" font-size=\"8\" font-weight=\"700\" fill=\"#92400E\">escalate<\/text>\n  <text x=\"229\" y=\"91\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\" font-size=\"7\" fill=\"#B45309\">VLM / human<\/text>\n<\/svg>"}, {"id": "image-classification", "title": "Image Classification & Pre-Filtering", "modality": "Images", "hf_task_slugs": ["image-classification"], "summary": "Sort images into fixed categories (blank vs content, illustrated vs text-only, cover vs interior page) in milliseconds on a CPU.", "glam_use_cases": ["Skipping blank backs of index cards or empty digitisation frames before paying for VLM extraction.", "Flagging which pages of digitised books contain illustrations, maps, or musical notation.", "Triaging conservation condition or scan quality (blurred, skewed, cut-off) across large batches."], "recommended_models": [{"repo_id": "small-models-for-glam/index-card-blank-detector", "size": "0.95M", "license": "CC-BY-4.0", "why": "Tiny MobileViT pre-filter (~26 ms/card on CPU) trained on BPL and NLS catalogue cards.", "verified_date": "2026-12-08"}, {"repo_id": "small-models-for-glam/historical-illustration-detector", "size": "Small vision backbone", "license": "Apache-2.0", "why": "Ready-to-test page-level classifier for spotting illustrated pages in historical books.", "verified_date": "2026-12-08"}], "glam_resources": [{"label": "small-models-for-glam organisation", "url": "https://huggingface.co/small-models-for-glam"}], "watch_outs": "Evaluate through the exact inference pipeline you will deploy — small image-preprocessing differences between training and inference can silently flip predictions on edge cases.", "agent_training_hint": "Ideal first project with a coding agent: combine cheap weak signals (ink density, existing metadata, or zero-shot VLM labels), inspect contact sheets of disagreements, and train a sub-10M vision backbone on a single GPU in minutes.", "book_chapter": {"label": "A Tiny Pre-Filter: Skipping Blank Cards", "href": "../patterns/index-card-classifier.html"}, "bucket": "Images", "svg": "<svg viewBox=\"0 0 280 112\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\">\n  <rect x=\"20\" y=\"16\" width=\"104\" height=\"64\" rx=\"4\" fill=\"#FAF5E9\" stroke=\"#CBD5E1\" stroke-width=\"1.5\"/>\n  <circle cx=\"72\" cy=\"69\" r=\"4.5\" fill=\"#FFFFFF\" stroke=\"#CBD5E1\" stroke-width=\"1.2\"/>\n  <rect x=\"40\" y=\"86\" width=\"64\" height=\"18\" rx=\"4\" fill=\"#F1F5F9\" stroke=\"#CBD5E1\"/>\n  <text x=\"72\" y=\"98\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\" font-size=\"8.5\" font-weight=\"600\" fill=\"#64748B\">blank · skip<\/text>\n  <rect x=\"156\" y=\"16\" width=\"104\" height=\"64\" rx=\"4\" fill=\"#FFFDF8\" stroke=\"#2761E3\" stroke-width=\"1.5\"/>\n  <line x1=\"156\" y1=\"30\" x2=\"260\" y2=\"30\" stroke=\"#93C5FD\" stroke-width=\"1\"/>\n  <rect x=\"166\" y=\"38\" width=\"62\" height=\"5\" rx=\"1.5\" fill=\"#343A40\"/>\n  <rect x=\"166\" y=\"48\" width=\"80\" height=\"4\" rx=\"1.5\" fill=\"#94A3B8\"/>\n  <rect x=\"166\" y=\"56\" width=\"52\" height=\"4\" rx=\"1.5\" fill=\"#94A3B8\"/>\n  <circle cx=\"208\" cy=\"69\" r=\"4.5\" fill=\"#FFFFFF\" stroke=\"#CBD5E1\" stroke-width=\"1.2\"/>\n  <rect x=\"168\" y=\"86\" width=\"80\" height=\"18\" rx=\"4\" fill=\"#EFF4FF\" stroke=\"#93C5FD\"/>\n  <text x=\"208\" y=\"98\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\" font-size=\"8.5\" font-weight=\"600\" fill=\"#1D4ED8\">content · keep<\/text>\n<\/svg>"}, {"id": "object-detection-and-segmentation", "title": "Object Detection & Layout Cropping", "modality": "Images", "hf_task_slugs": ["object-detection", "image-segmentation"], "summary": "Locate bounding boxes or precise masks around regions of interest — illustrations, photographs, individual cards, or page margins.", "glam_use_cases": ["Cropping individual catalogue cards out of multi-card scans or binder pages.", "Extracting illustrations, woodcuts, maps, and photographs from historical newspapers and books.", "Tightening uneven scanner borders and removing colour bars or rulers from digitised plates."], "recommended_models": [{"repo_id": "small-models-for-glam/britannica-illustration-detector-seg-v2", "size": "Compact detector", "license": "Apache-2.0", "why": "Permissively licensed illustration detector for historical printed pages.", "verified_date": "2026-12-08"}, {"repo_id": "small-models-for-glam/bl-crop-tighten-rfdetrseg-clip10", "size": "RF-DETR Seg", "license": "Apache-2.0", "why": "Segmentation candidate for tightening crops on historical book and plate scans.", "verified_date": "2026-12-08"}, {"repo_id": "small-models-for-glam/index-card-detector-v5", "size": "YOLO11", "license": "AGPL-3.0", "why": "Multi-collection archival index card detector (extended from the NLS baseline); note AGPL-3.0 licence.", "verified_date": "2026-12-08"}], "glam_resources": [{"label": "NLS archival index card detector (original baseline)", "url": "https://huggingface.co/NationalLibraryOfScotland/archival-index-card-detector"}], "watch_outs": "Check model licences carefully — Ultralytics YOLO fine-tunes typically inherit AGPL-3.0, while RF-DETR and DETR models are Apache-2.0. Always test on 'negative' pages (covers, blank pages, text-only pages) so the detector does not fire on noise.", "agent_training_hint": "Start from an existing community detector rather than labelling from scratch: ask an agent to run it on your collection, generate visual contact sheets of missed boxes and false positives, and fine-tune with 50–150 corrected examples plus hard negatives.", "book_chapter": {"label": "Extending a Community Model", "href": "../patterns/extending-a-community-model.html"}, "bucket": "Images", "svg": "<svg viewBox=\"0 0 280 112\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\">\n  <rect x=\"34\" y=\"10\" width=\"212\" height=\"92\" rx=\"4\" fill=\"#FAF6EE\" stroke=\"#C8BFA9\" stroke-width=\"1.5\"/>\n  <rect x=\"46\" y=\"20\" width=\"76\" height=\"5\" rx=\"1.5\" fill=\"#B5AA95\"/>\n  <rect x=\"46\" y=\"29\" width=\"70\" height=\"5\" rx=\"1.5\" fill=\"#B5AA95\"/>\n  <rect x=\"46\" y=\"38\" width=\"74\" height=\"5\" rx=\"1.5\" fill=\"#B5AA95\"/>\n  <rect x=\"46\" y=\"50\" width=\"76\" height=\"42\" rx=\"2\" fill=\"#E6DEC8\"/>\n  <path d=\"M54 84L70 64L84 76L96 62L114 84H54Z\" fill=\"#A6977B\"/>\n  <circle cx=\"67\" cy=\"60\" r=\"5\" fill=\"#C4B59B\"/>\n  <rect x=\"43\" y=\"47\" width=\"82\" height=\"48\" rx=\"2\" stroke=\"#2761E3\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/>\n  <rect x=\"43\" y=\"34\" width=\"66\" height=\"14\" rx=\"2\" fill=\"#2761E3\"/>\n  <text x=\"48\" y=\"44\" font-family=\"ui-monospace, monospace\" font-size=\"8\" font-weight=\"700\" fill=\"#FFFFFF\">plate 0.96<\/text>\n  <rect x=\"138\" y=\"20\" width=\"94\" height=\"5\" rx=\"1.5\" fill=\"#B5AA95\"/>\n  <rect x=\"138\" y=\"29\" width=\"84\" height=\"5\" rx=\"1.5\" fill=\"#B5AA95\"/>\n  <rect x=\"138\" y=\"41\" width=\"92\" height=\"45\" rx=\"2\" fill=\"#E6DEC8\"/>\n  <ellipse cx=\"184\" cy=\"63\" rx=\"26\" ry=\"15\" stroke=\"#8C7E66\" stroke-width=\"1.5\" fill=\"#F5EFE2\"/>\n  <path d=\"M164 64C174 56 194 56 204 64\" stroke=\"#8C7E66\" stroke-width=\"1.2\"/>\n  <rect x=\"135\" y=\"38\" width=\"98\" height=\"51\" rx=\"2\" stroke=\"#0F766E\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/>\n  <rect x=\"172\" y=\"25\" width=\"61\" height=\"14\" rx=\"2\" fill=\"#0F766E\"/>\n  <text x=\"177\" y=\"35\" font-family=\"ui-monospace, monospace\" font-size=\"8\" font-weight=\"700\" fill=\"#FFFFFF\">map 0.92<\/text>\n<\/svg>"}, {"id": "text-and-zero-shot-classification", "title": "Text & Zero-Shot Classification", "modality": "Text", "hf_task_slugs": ["text-classification", "zero-shot-classification"], "summary": "Assign subject terms, genres, or quality flags to catalogue descriptions and records without paying LLM-per-row costs.", "glam_use_cases": ["Suggesting controlled-vocabulary style, genre, or subject tags from free-text descriptions.", "Flagging incomplete, noisy, or low-confidence legacy metadata records for curator review.", "Sorting digitised correspondence, pamphlets, or clippings into broad topical buckets."], "recommended_models": [{"repo_id": "fastino/gliner2.5-base-v1", "size": "Base encoder", "license": "Apache-2.0", "why": "Zero-shot and multi-task encoder worth testing when you want to start from label descriptions before building a large training set.", "verified_date": "2026-12-08"}, {"repo_id": "answerdotai/ModernBERT-base", "size": "149M", "license": "Apache-2.0", "why": "Fast, long-context (8k tokens) encoder backbone to fine-tune once you have labelled examples.", "verified_date": "2026-12-08"}, {"repo_id": "small-models-for-glam/cultural_heritage_metadata_accuracy", "size": "Small encoder", "license": "MIT", "why": "Worked GLAM example scoring cultural heritage metadata quality.", "verified_date": "2026-12-08"}], "glam_resources": [{"label": "National Gallery style classification dataset", "url": "https://huggingface.co/datasets/wrmthorne/National_Gallery_style_classification"}], "watch_outs": "Start even simpler if you have labelled data: TF-IDF + logistic regression takes seconds to train and lets you inspect which words drive predictions (catching shortcuts like artist names standing in for style). Report macro F1 alongside accuracy on imbalanced vocabularies.", "agent_training_hint": "Ask a coding agent to train a TF-IDF + logistic regression baseline first, inspect the top weighted words for shortcut learning, and only step up to ModernBERT fine-tuning once you have a clean held-out split.", "book_chapter": {"label": "Classical AI", "href": "../patterns/classical-ai.html"}, "bucket": "Text", "svg": "<svg viewBox=\"0 0 280 112\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\">\n  <rect x=\"14\" y=\"18\" width=\"130\" height=\"76\" rx=\"4\" fill=\"#FFFFFF\" stroke=\"#CED4DA\" stroke-width=\"1.5\"/>\n  <text x=\"24\" y=\"36\" font-family=\"Georgia, serif\" font-size=\"8.5\" fill=\"#343A40\">“An elderly man seated<\/text>\n  <text x=\"24\" y=\"49\" font-family=\"Georgia, serif\" font-size=\"8.5\" fill=\"#343A40\">before a dramatic sunlit<\/text>\n  <text x=\"24\" y=\"62\" font-family=\"Georgia, serif\" font-size=\"8.5\" fill=\"#343A40\">landscape with rich<\/text>\n  <text x=\"24\" y=\"75\" font-family=\"Georgia, serif\" font-size=\"8.5\" fill=\"#343A40\">chiaroscuro drapery…”<\/text>\n  <path d=\"M150 56H172M167 51L173 56L167 61\" stroke=\"#2761E3\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  <rect x=\"180\" y=\"22\" width=\"86\" height=\"20\" rx=\"4\" fill=\"#EFF4FF\" stroke=\"#2761E3\" stroke-width=\"1.4\"/>\n  <text x=\"223\" y=\"35\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\" font-size=\"9\" font-weight=\"600\" fill=\"#1D4ED8\">Baroque · 0.89<\/text>\n  <rect x=\"180\" y=\"48\" width=\"86\" height=\"20\" rx=\"4\" fill=\"#F8F9FA\" stroke=\"#CED4DA\"/>\n  <text x=\"223\" y=\"61\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\" font-size=\"9\" fill=\"#495057\">Portrait · 0.74<\/text>\n  <rect x=\"180\" y=\"74\" width=\"86\" height=\"20\" rx=\"4\" fill=\"#F8F9FA\" stroke=\"#E9ECEF\"/>\n  <text x=\"223\" y=\"87\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\" font-size=\"9\" fill=\"#ADB5BD\">Gothic · 0.04<\/text>\n<\/svg>"}, {"id": "ner-and-pii", "title": "Named Entity Recognition & PII Screening", "modality": "Text", "hf_task_slugs": ["token-classification"], "summary": "Spot people, places, organisations, dates, shelfmarks, or sensitive personal data (PII) inside OCR text, finding aids, and born-digital archives.", "glam_use_cases": ["Indexing personal names, locations, and institutions across digitised newspapers and correspondence.", "Pre-screening born-digital email archives and modern records for personal data before opening access.", "Extracting structured entities from unstructured archival scope-and-content notes."], "recommended_models": [{"repo_id": "fastino/gliner2.5-multi-v1", "size": "Compact encoder", "license": "Apache-2.0", "why": "Multilingual zero-shot NER — pass your own GLAM entity types (e.g. shelfmark, printer, parish) without retraining.", "verified_date": "2026-12-08"}, {"repo_id": "fastino/gliner2-privacy-filter-PII-multi", "size": "Compact encoder", "license": "Apache-2.0", "why": "Multilingual PII detector worth testing for sensitivity-review triage on modern born-digital collections.", "verified_date": "2026-12-08"}], "glam_resources": [{"label": "BigLAM datasets on Hugging Face", "url": "https://huggingface.co/biglam"}], "watch_outs": "OCR noise (broken hyphens, historical spelling variants, long-s) degrades off-the-shelf NER quickly. For sensitivity/PII review, treat model output as triage that surfaces candidates for archivists — never as a sole gate for public release.", "agent_training_hint": "Zero-shot GLiNER gets you moving immediately; when domain entities (e.g. historical printers or local place names) miss, have an agent collect disagreements between two models for quick human correction and fine-tune a small NER checkpoint.", "book_chapter": null, "bucket": "Text", "svg": "<svg viewBox=\"0 0 280 112\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\">\n  <rect x=\"16\" y=\"14\" width=\"248\" height=\"84\" rx=\"4\" fill=\"#FFFFFF\" stroke=\"#CED4DA\" stroke-width=\"1.5\"/>\n  <text x=\"28\" y=\"38\" font-family=\"Georgia, serif\" font-size=\"10\" fill=\"#343A40\">Letter from<\/text>\n  <rect x=\"86\" y=\"25\" width=\"78\" height=\"18\" rx=\"3\" fill=\"#DBEAFE\"/>\n  <text x=\"91\" y=\"38\" font-family=\"Georgia, serif\" font-size=\"10\" font-weight=\"600\" fill=\"#1E40AF\">Mary Grant<\/text>\n  <text x=\"169\" y=\"38\" font-family=\"Georgia, serif\" font-size=\"10\" fill=\"#343A40\">in<\/text>\n  <rect x=\"182\" y=\"25\" width=\"66\" height=\"18\" rx=\"3\" fill=\"#DCFCE7\"/>\n  <text x=\"188\" y=\"38\" font-family=\"Georgia, serif\" font-size=\"10\" font-weight=\"600\" fill=\"#166534\">Edinburgh<\/text>\n  <text x=\"28\" y=\"64\" font-family=\"Georgia, serif\" font-size=\"10\" fill=\"#343A40\">on<\/text>\n  <rect x=\"44\" y=\"51\" width=\"64\" height=\"18\" rx=\"3\" fill=\"#FEF3C7\"/>\n  <text x=\"49\" y=\"64\" font-family=\"Georgia, serif\" font-size=\"10\" font-weight=\"600\" fill=\"#92400E\">14 May 1984<\/text>\n  <text x=\"113\" y=\"64\" font-family=\"Georgia, serif\" font-size=\"10\" fill=\"#343A40\">· tel<\/text>\n  <rect x=\"138\" y=\"51\" width=\"96\" height=\"18\" rx=\"3\" fill=\"#FEE2E2\"/>\n  <text x=\"144\" y=\"64\" font-family=\"ui-monospace, monospace\" font-size=\"9\" font-weight=\"600\" fill=\"#991B1B\">[PII: phone]<\/text>\n  <rect x=\"28\" y=\"76\" width=\"38\" height=\"14\" rx=\"3\" fill=\"#DBEAFE\"/>\n  <text x=\"47\" y=\"86\" text-anchor=\"middle\" font-family=\"ui-monospace, monospace\" font-size=\"7.5\" font-weight=\"700\" fill=\"#1E40AF\">PER<\/text>\n  <rect x=\"72\" y=\"76\" width=\"38\" height=\"14\" rx=\"3\" fill=\"#DCFCE7\"/>\n  <text x=\"91\" y=\"86\" text-anchor=\"middle\" font-family=\"ui-monospace, monospace\" font-size=\"7.5\" font-weight=\"700\" fill=\"#166534\">LOC<\/text>\n  <rect x=\"116\" y=\"76\" width=\"42\" height=\"14\" rx=\"3\" fill=\"#FEF3C7\"/>\n  <text x=\"137\" y=\"86\" text-anchor=\"middle\" font-family=\"ui-monospace, monospace\" font-size=\"7.5\" font-weight=\"700\" fill=\"#92400E\">DATE<\/text>\n  <rect x=\"164\" y=\"76\" width=\"40\" height=\"14\" rx=\"3\" fill=\"#FEE2E2\"/>\n  <text x=\"184\" y=\"86\" text-anchor=\"middle\" font-family=\"ui-monospace, monospace\" font-size=\"7.5\" font-weight=\"700\" fill=\"#991B1B\">PII<\/text>\n<\/svg>"}, {"id": "embeddings-and-semantic-search", "title": "Embeddings & Semantic Search", "modality": "Text", "hf_task_slugs": ["feature-extraction", "sentence-similarity"], "summary": "Turn catalogue records, finding aids, or page chunks into vectors so readers can search by meaning across differing cataloguing conventions and languages.", "glam_use_cases": ["Cross-lingual discovery across multilingual collections where keyword search misses synonyms or translations.", "Finding related items, duplicate records, or candidate authority-file matches across collections.", "Pairing semantic retrieval with traditional keyword (BM25) search for hybrid discovery."], "recommended_models": [{"repo_id": "BAAI/bge-m3", "size": "568M", "license": "MIT", "why": "Proven multilingual dense + sparse hybrid embedder covering 100+ languages up to 8k tokens.", "verified_date": "2026-12-08"}, {"repo_id": "Qwen/Qwen3-Embedding-0.6B", "size": "0.6B", "license": "Apache-2.0", "why": "Compact, high-scoring multilingual embedding candidate that stays lightweight to host.", "verified_date": "2026-12-08"}, {"repo_id": "google/embeddinggemma-2", "size": "Compact encoder", "license": "Apache-2.0", "why": "Apache-2.0 successor in the EmbeddingGemma line for fast local or CPU indexing.", "verified_date": "2026-12-08"}], "glam_resources": [], "watch_outs": "Pure semantic search is bad at exact identifiers (shelfmarks, call numbers, rare personal names). Always combine embeddings with keyword/BM25 search rather than replacing catalogue search.", "agent_training_hint": "Rarely needs custom training at MVP stage — focus agent time on writing a small retrieval benchmark (20–50 real reference queries + expected catalogue records) so you can compare 2–3 off-the-shelf embedders and hybrid BM25 weights empirically.", "book_chapter": {"label": "Semantic Search", "href": "../patterns/semantic-search.html"}, "bucket": "Text", "svg": "<svg viewBox=\"0 0 280 112\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\">\n  <rect x=\"16\" y=\"12\" width=\"248\" height=\"88\" rx=\"4\" fill=\"#FFFFFF\" stroke=\"#CED4DA\" stroke-width=\"1.5\"/>\n  <circle cx=\"96\" cy=\"54\" r=\"34\" fill=\"#EFF4FF\" stroke=\"#93C5FD\" stroke-dasharray=\"3 3\"/>\n  <line x1=\"92\" y1=\"52\" x2=\"72\" y2=\"38\" stroke=\"#2761E3\" stroke-width=\"1.2\"/>\n  <line x1=\"92\" y1=\"52\" x2=\"116\" y2=\"42\" stroke=\"#2761E3\" stroke-width=\"1.2\"/>\n  <line x1=\"92\" y1=\"52\" x2=\"86\" y2=\"74\" stroke=\"#2761E3\" stroke-width=\"1.2\"/>\n  <circle cx=\"92\" cy=\"52\" r=\"5\" fill=\"#2761E3\"/>\n  <circle cx=\"72\" cy=\"38\" r=\"4\" fill=\"#60A5FA\"/>\n  <circle cx=\"116\" cy=\"42\" r=\"4\" fill=\"#60A5FA\"/>\n  <circle cx=\"86\" cy=\"74\" r=\"4\" fill=\"#60A5FA\"/>\n  <circle cx=\"212\" cy=\"34\" r=\"4\" fill=\"#CED4DA\"/>\n  <circle cx=\"228\" cy=\"72\" r=\"4\" fill=\"#CED4DA\"/>\n  <circle cx=\"192\" cy=\"78\" r=\"4\" fill=\"#CED4DA\"/>\n  <text x=\"28\" y=\"30\" font-family=\"system-ui, sans-serif\" font-size=\"8\" font-weight=\"600\" fill=\"#1D4ED8\">“whaling logs”<\/text>\n  <text x=\"124\" y=\"45\" font-family=\"system-ui, sans-serif\" font-size=\"7.5\" fill=\"#2761E3\">Arctic voyages<\/text>\n  <text x=\"100\" y=\"79\" font-family=\"system-ui, sans-serif\" font-size=\"7.5\" fill=\"#2761E3\">journaux de baleiniers<\/text>\n  <text x=\"200\" y=\"26\" font-family=\"system-ui, sans-serif\" font-size=\"7.5\" fill=\"#868E96\">botany<\/text>\n<\/svg>"}, {"id": "audio-transcription", "title": "Audio & Oral History Transcription", "modality": "Audio", "hf_task_slugs": ["automatic-speech-recognition"], "summary": "Transcribe oral histories, lectures, radio broadcasts, and AV holdings with word-level timestamps so audio collections become searchable.", "glam_use_cases": ["Creating searchable draft transcripts and subtitles (.srt) for oral history interviews.", "Generating time-aligned transcripts to help archivists index long uncatalogued AV tapes.", "Running batch transcription on-premise for restricted or sensitive recordings that cannot leave institutional networks."], "recommended_models": [{"repo_id": "CohereLabs/cohere-transcribe-2.0", "size": "2.15B", "license": "Apache-2.0", "why": "Strong multilingual ASR with word-level timestamps and clean/verbatim modes; holds up better than tiny models on noisy archival audio.", "verified_date": "2026-12-08"}, {"repo_id": "openai/whisper-large-v3-turbo", "size": "809M", "license": "MIT", "why": "Broad language coverage (~99 languages), fast inference, and mature local/CPU ecosystem (whisper.cpp, faster-whisper).", "verified_date": "2026-12-08"}, {"repo_id": "CohereLabs/cohere-transcribe-2.0-nano", "size": "456M", "license": "Apache-2.0", "why": "Very fast lightweight candidate for clean speech recordings (test carefully on noisy archival tape before choosing over the 2B tier).", "verified_date": "2026-12-08"}], "glam_resources": [], "watch_outs": "Tiny ASR models can silently skip long stretches of noisy historical recordings (tape hiss, static, distant microphones). Always spot-check the opening and noisiest sections of real archival audio, and treat transcripts as discovery aids unless human-proofread.", "agent_training_hint": "Start by having a coding agent run 2–3 open ASR models on 5–10 minutes of your noisiest real recordings and compare word error rate + skipped openings. Only consider LoRA fine-tuning if you have strong regional accents or specialist terminology and several hours of verified transcripts.", "book_chapter": null, "bucket": "Audio", "svg": "<svg viewBox=\"0 0 280 112\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\">\n  <rect x=\"14\" y=\"22\" width=\"98\" height=\"68\" rx=\"4\" fill=\"#EFF4FF\" stroke=\"#93C5FD\" stroke-width=\"1.5\"/>\n  <g stroke=\"#2761E3\" stroke-width=\"3\" stroke-linecap=\"round\">\n    <line x1=\"26\" y1=\"50\" x2=\"26\" y2=\"62\"/>\n    <line x1=\"34\" y1=\"42\" x2=\"34\" y2=\"70\"/>\n    <line x1=\"42\" y1=\"34\" x2=\"42\" y2=\"78\"/>\n    <line x1=\"50\" y1=\"46\" x2=\"50\" y2=\"66\"/>\n    <line x1=\"58\" y1=\"30\" x2=\"58\" y2=\"82\"/>\n    <line x1=\"66\" y1=\"40\" x2=\"66\" y2=\"72\"/>\n    <line x1=\"74\" y1=\"48\" x2=\"74\" y2=\"64\"/>\n    <line x1=\"82\" y1=\"36\" x2=\"82\" y2=\"76\"/>\n    <line x1=\"90\" y1=\"44\" x2=\"90\" y2=\"68\"/>\n    <line x1=\"98\" y1=\"51\" x2=\"98\" y2=\"61\"/>\n  <\/g>\n  <path d=\"M122 56H148M142 50L149 56L142 62\" stroke=\"#2761E3\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  <rect x=\"158\" y=\"16\" width=\"108\" height=\"80\" rx=\"4\" fill=\"#FFFFFF\" stroke=\"#CED4DA\" stroke-width=\"1.5\"/>\n  <text x=\"167\" y=\"34\" font-family=\"ui-monospace, monospace\" font-size=\"7.5\" font-weight=\"700\" fill=\"#2761E3\">00:14<\/text>\n  <text x=\"196\" y=\"34\" font-family=\"system-ui, sans-serif\" font-size=\"8\" fill=\"#343A40\">We started<\/text>\n  <text x=\"167\" y=\"47\" font-family=\"system-ui, sans-serif\" font-size=\"8\" fill=\"#343A40\">recording oral histories<\/text>\n  <text x=\"167\" y=\"64\" font-family=\"ui-monospace, monospace\" font-size=\"7.5\" font-weight=\"700\" fill=\"#2761E3\">00:21<\/text>\n  <text x=\"196\" y=\"64\" font-family=\"system-ui, sans-serif\" font-size=\"8\" fill=\"#343A40\">in the north<\/text>\n  <text x=\"167\" y=\"77\" font-family=\"system-ui, sans-serif\" font-size=\"8\" fill=\"#343A40\">harbour in 1978…<\/text>\n<\/svg>"}]};
+  const PERMISSIVE = new Set(["apache-2.0", "mit", "cc-by-4.0", "cc-by-3.0", "bsd-2-clause", "bsd-3-clause", "isc", "cc0-1.0"]);
 
   let activeBucket = "All";
   let query = "";
   let permissiveOnly = false;
   let activeTaskId = null;
   let lastTriggerEl = null;
+  let inertedNodes = [];
 
   const esc = (s) => String(s ?? "")
     .replace(/&/g, "&amp;")
@@ -780,7 +825,6 @@ This chapter adapts the [Hugging Face Tasks](https://huggingface.co/tasks) taxon
   const backdropEl = document.getElementById("glam-backdrop");
   const closeBtn = document.getElementById("glam-drawer-close");
   const copyLinkBtn = document.getElementById("glam-copy-link");
-  const explorerRoot = document.getElementById("glam-explorer-root");
 
   // Portal backdrop + drawer to document.body so they sit above Quarto's sidebar stacking context
   document.body.append(backdropEl, drawerEl);
@@ -790,17 +834,30 @@ This chapter adapts the [Hugging Face Tasks](https://huggingface.co/tasks) taxon
     return lics.length <= 2 ? lics.join(", ") : `${lics[0]}, +${lics.length - 1} more`;
   }
 
-  function renderPills() {
+  function initPills() {
     pillsEl.innerHTML = "";
     for (const b of buckets) {
       const count = b === "All" ? DATA.tasks.length : DATA.tasks.filter((t) => t.bucket === b).length;
       const btn = document.createElement("button");
       btn.type = "button";
+      btn.dataset.bucket = b;
       btn.className = "glam-pill" + (activeBucket === b ? " active" : "");
       btn.setAttribute("aria-pressed", String(activeBucket === b));
       btn.textContent = `${b} (${count})`;
-      btn.onclick = () => { activeBucket = b; renderPills(); renderGrid(); };
+      btn.onclick = () => {
+        activeBucket = b;
+        updatePills();
+        renderGrid();
+      };
       pillsEl.appendChild(btn);
+    }
+  }
+
+  function updatePills() {
+    for (const btn of pillsEl.querySelectorAll("button[data-bucket]")) {
+      const isActive = btn.dataset.bucket === activeBucket;
+      btn.classList.toggle("active", isActive);
+      btn.setAttribute("aria-pressed", String(isActive));
     }
   }
 
@@ -808,24 +865,25 @@ This chapter adapts the [Hugging Face Tasks](https://huggingface.co/tasks) taxon
     const q = query.trim().toLowerCase();
     const visible = DATA.tasks.filter((t) => {
       if (activeBucket !== "All" && t.bucket !== activeBucket) return false;
-      if (filteredModels(t).length === 0) return false;
+      const models = filteredModels(t);
+      if (models.length === 0) return false;
       if (!q) return true;
       const hay = [
         t.title, t.summary, t.modality, ...t.hf_task_slugs,
-        ...t.glam_use_cases, t.watch_outs,
-        ...t.recommended_models.map((m) => `${m.repo_id} ${m.license} ${m.why}`)
+        ...t.glam_use_cases, t.watch_outs, t.agent_training_hint,
+        ...models.map((m) => `${m.repo_id} ${m.license} ${m.why}`)
       ].join(" ").toLowerCase();
       return hay.includes(q);
     });
 
     const totalModels = DATA.tasks.reduce((acc, t) => acc + t.recommended_models.length, 0);
     const shownModels = visible.reduce((acc, t) => acc + filteredModels(t).length, 0);
-    const hiddenByLicence = DATA.tasks.reduce(
+    const hiddenByLicence = visible.reduce(
       (acc, t) => acc + (t.recommended_models.length - filteredModels(t).length),
       0
     );
     const licenceNote = permissiveOnly && hiddenByLicence > 0
-      ? ` (${hiddenByLicence} copyleft hidden)`
+      ? ` (${hiddenByLicence} non-permissive hidden)`
       : "";
     statusEl.textContent = `Showing ${visible.length} of ${DATA.tasks.length} tasks · ${shownModels} of ${totalModels} candidate models${licenceNote}`;
 
@@ -869,9 +927,30 @@ This chapter adapts the [Hugging Face Tasks](https://huggingface.co/tasks) taxon
     }
   }
 
+  function setBackgroundInert(enable) {
+    if (enable) {
+      inertedNodes = [];
+      for (const el of Array.from(document.body.children)) {
+        if (el === drawerEl || el === backdropEl) continue;
+        if (!el.hasAttribute("inert")) {
+          el.setAttribute("inert", "");
+          inertedNodes.push(el);
+        }
+      }
+    } else {
+      for (const el of inertedNodes) {
+        el.removeAttribute("inert");
+      }
+      inertedNodes = [];
+    }
+  }
+
   function openDrawer(t, triggerEl, pushHash) {
+    const wasOpen = Boolean(activeTaskId);
     activeTaskId = t.id;
-    lastTriggerEl = triggerEl || document.activeElement;
+    if (!wasOpen) {
+      lastTriggerEl = triggerEl || document.activeElement;
+    }
 
     if (pushHash && window.location.hash !== `#${t.id}`) {
       history.pushState(null, "", `#${t.id}`);
@@ -879,7 +958,6 @@ This chapter adapts the [Hugging Face Tasks](https://huggingface.co/tasks) taxon
 
     document.getElementById("glam-drawer-badges").innerHTML = `
       <span class="glam-badge glam-badge-${esc(t.bucket)}">${esc(t.modality)}</span>
-      ${t.hf_task_slugs.map((s) => `<a class="glam-slug" href="https://huggingface.co/tasks/${encodeURIComponent(s)}" target="_blank" rel="noopener">hf.co/tasks/${esc(s)} &#8599;</a>`).join("")}
     `;
     document.getElementById("glam-drawer-title").textContent = t.title;
 
@@ -946,27 +1024,33 @@ This chapter adapts the [Hugging Face Tasks](https://huggingface.co/tasks) taxon
     drawerEl.classList.add("open");
     drawerEl.setAttribute("aria-hidden", "false");
     backdropEl.classList.add("open");
-    explorerRoot.setAttribute("inert", "");
-    document.body.style.overflow = "hidden";
+    if (!wasOpen) {
+      setBackgroundInert(true);
+      document.body.style.overflow = "hidden";
+    }
     copyLinkBtn.textContent = "Copy link";
     closeBtn.focus();
   }
 
   function closeDrawer(updateHash) {
     if (!activeTaskId) return;
+    const closedId = activeTaskId;
     activeTaskId = null;
     drawerEl.classList.remove("open");
     drawerEl.setAttribute("aria-hidden", "true");
     drawerEl.setAttribute("inert", "");
     backdropEl.classList.remove("open");
-    explorerRoot.removeAttribute("inert");
+    setBackgroundInert(false);
     document.body.style.overflow = "";
     if (updateHash && window.location.hash) {
       history.pushState(null, "", window.location.pathname + window.location.search);
     }
-    if (lastTriggerEl && typeof lastTriggerEl.focus === "function") {
-      lastTriggerEl.focus();
+    const fallbackCard = gridEl.querySelector(`[data-task-id="${CSS.escape(closedId)}"]`);
+    const target = (lastTriggerEl && document.contains(lastTriggerEl)) ? lastTriggerEl : fallbackCard;
+    if (target && typeof target.focus === "function") {
+      target.focus();
     }
+    lastTriggerEl = null;
   }
 
   function syncFromHash() {
@@ -993,9 +1077,29 @@ This chapter adapts the [Hugging Face Tasks](https://huggingface.co/tasks) taxon
   };
 
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && activeTaskId) closeDrawer(true);
+    if (!activeTaskId) return;
+    if (e.key === "Escape") {
+      closeDrawer(true);
+      return;
+    }
+    if (e.key === "Tab") {
+      const focusable = Array.from(
+        drawerEl.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])')
+      ).filter((el) => el.offsetParent !== null);
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
   });
   window.addEventListener("hashchange", syncFromHash);
+  window.addEventListener("popstate", syncFromHash);
 
   document.getElementById("glam-search-input").addEventListener("input", (e) => {
     query = e.target.value;
@@ -1010,7 +1114,7 @@ This chapter adapts the [Hugging Face Tasks](https://huggingface.co/tasks) taxon
     }
   });
 
-  renderPills();
+  initPills();
   renderGrid();
   syncFromHash();
 })();
@@ -1019,11 +1123,11 @@ This chapter adapts the [Hugging Face Tasks](https://huggingface.co/tasks) taxon
 
 ::: {.glam-print-only}
 
-## Quick Reference
+## Quick Reference {.unnumbered}
 
 | Task | Modality | Typical GLAM job | Candidate models |
 |---|---|---|---|
-| OCR & Layout Extraction | Document images | Re-OCRing legacy historical print and newspapers where older engines scramble multi-column layouts. | [`LightOnOCR-3-0.8B`](https://huggingface.co/lightonai/LightOnOCR-3-0.8B), [`PaddleOCR-VL-1.8`](https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8) |
+| OCR & Layout Extraction | Document images | Re-OCRing legacy historical print and newspapers where older engines scramble multi-column layouts. | [`LightOnOCR-3-0.8B`](https://huggingface.co/lightonai/LightOnOCR-3-0.8B), [`Falcon-OCR`](https://huggingface.co/tiiuae/Falcon-OCR) |
 | Structured Information Extraction | Document images & text | Turning scanned manuscript index cards into catalogue records with validated fields. | [`NuExtract3`](https://huggingface.co/numind/NuExtract3), [`Qwen3-VL-8B-Instruct`](https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct) |
 | Decision & Routing Models | Document images & text | Routing scanned pages: send clean printed pages to cheap fast OCR and escalate messy, degraded, or handwritten pages to a heavier VLM. | [`GLiNER2.5-Decide`](https://huggingface.co/fastino/GLiNER2.5-Decide), [`ocr-decision-0.8b`](https://huggingface.co/davanstrien/ocr-decision-0.8b) |
 | Image Classification & Pre-Filtering | Images | Skipping blank backs of index cards or empty digitisation frames before paying for VLM extraction. | [`index-card-blank-detector`](https://huggingface.co/small-models-for-glam/index-card-blank-detector), [`historical-illustration-detector`](https://huggingface.co/small-models-for-glam/historical-illustration-detector) |
@@ -1033,36 +1137,37 @@ This chapter adapts the [Hugging Face Tasks](https://huggingface.co/tasks) taxon
 | Embeddings & Semantic Search | Text | Cross-lingual discovery across multilingual collections where keyword search misses synonyms or translations. | [`bge-m3`](https://huggingface.co/BAAI/bge-m3), [`Qwen3-Embedding-0.6B`](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B) |
 | Audio & Oral History Transcription | Audio | Creating searchable draft transcripts and subtitles (.srt) for oral history interviews. | [`cohere-transcribe-2.0`](https://huggingface.co/CohereLabs/cohere-transcribe-2.0), [`whisper-large-v3-turbo`](https://huggingface.co/openai/whisper-large-v3-turbo) |
 
-: {tbl-colwidths="[24,14,36,26]"}
+: {tbl-colwidths="[24,14,34,28]"}
 
-## OCR & Layout Extraction
+## OCR & Layout Extraction {#ocr-and-layout .unnumbered}
 
-**Modality:** Document images | **HF Tasks:** [`image-text-to-text`](https://huggingface.co/tasks/image-text-to-text) | **Related chapter:** [VLM-Based OCR](../patterns/vlm-ocr.qmd)
+**Modality:** Document images | **Generic intro (HF Tasks):** [`image-text-to-text`](https://huggingface.co/tasks/image-text-to-text) | **Related chapter:** [VLM-Based OCR](../patterns/vlm-ocr.qmd)
 
 Turn scanned books, newspapers, letters, and archival pages into structured Markdown or HTML while preserving columns, tables, and reading order.
 
-### GLAM use cases
+### GLAM use cases {.unnumbered}
 
 - Re-OCRing legacy historical print and newspapers where older engines scramble multi-column layouts.
 - Converting typed transcriptions, finding aids, and administrative records into clean Markdown for search and RAG.
 - Extracting tables from historical directories, statistical reports, and catalogues.
 
-### Candidate open models to test
+### Candidate open models to test {.unnumbered}
 
 | Model | Size & licence | Why it is worth testing |
 |---|---|---|
-| [`lightonai/LightOnOCR-3-0.8B`](https://huggingface.co/lightonai/LightOnOCR-3-0.8B) | 0.8B · `Apache-2.0` | Fast, low-cost candidate to test on typed and clean printed pages; runs comfortably on a single modest GPU. |
+| [`lightonai/LightOnOCR-3-0.8B`](https://huggingface.co/lightonai/LightOnOCR-3-0.8B) | 0.85B · `Apache-2.0` | Fast, low-cost candidate to test on typed and clean printed pages; runs comfortably on a single modest GPU. |
+| [`tiiuae/Falcon-OCR`](https://huggingface.co/tiiuae/Falcon-OCR) | 270M · `Apache-2.0` | Very compact OCR candidate (~270M params) worth testing when CPU speed or high throughput on printed historical pages matters. |
 | [`PaddlePaddle/PaddleOCR-VL-1.8`](https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8) | 0.96B · `Apache-2.0` | Strong on historical print, multi-column layouts, and multilingual/Latin pages. |
 | [`ibm-granite/granite-docling-v2-2b`](https://huggingface.co/ibm-granite/granite-docling-v2-2b) | 2B · `Apache-2.0` | Good candidate when structured document layout tags and downstream parsing matter. |
 | [`lightonai/LightOnOCR-3-4B`](https://huggingface.co/lightonai/LightOnOCR-3-4B) | 4B · `Apache-2.0` | Step-up candidate when the 0.8B tier struggles on noisier scans or cursive handwriting. |
 
-: {tbl-colwidths="[34,18,48]"}
+: {tbl-colwidths="[38,18,44]"}
 
 **GLAM resources:** [BHL Historical OCR Leaderboard](https://huggingface.co/spaces/finebooks/bhl-ocr-leaderboard) · [BigLAM datasets on Hugging Face](https://huggingface.co/biglam)
 
 ::: {.callout-note}
 ## Training your own model with an agent
-Usually you should evaluate off-the-shelf OCR models before fine-tuning. If your collection has a distinctive script or house typography and you have even 200–500 aligned page transcriptions, a coding agent can align image/text pairs, check for leakage, and run a LoRA fine-tune on a 0.8B–4B VLM in a single GPU job.
+Usually you should evaluate off-the-shelf OCR models before fine-tuning. If your collection has a distinctive script or house typography and you have even 200–500 aligned page transcriptions, a coding agent can align image/text pairs, check for leakage, and run a LoRA fine-tune on a 0.8B–4B VLM in a single GPU job. See [Agentic Data and Model Development](../patterns/agentic-workflows.qmd).
 :::
 
 ::: {.callout-tip}
@@ -1070,19 +1175,19 @@ Usually you should evaluate off-the-shelf OCR models before fine-tuning. If your
 Model rankings flip depending on material — always run 2–3 models on a small sample of your own scans first. Small general OCR VLMs still hit a steep cliff on medieval paleography and heavy abbreviations, where dedicated HTR tools (such as Kraken with CATMuS Medieval) remain much more reliable.
 :::
 
-## Structured Information Extraction
+## Structured Information Extraction {#structured-extraction .unnumbered}
 
-**Modality:** Document images & text | **HF Tasks:** [`image-to-text`](https://huggingface.co/tasks/image-to-text) · [`image-text-to-text`](https://huggingface.co/tasks/image-text-to-text) | **Related chapter:** [Structured Information Extraction with VLMs](../patterns/structured-generation/vlm-structured-generation.qmd)
+**Modality:** Document images & text | **Generic intro (HF Tasks):** [`image-text-to-text`](https://huggingface.co/tasks/image-text-to-text) · [`image-to-text`](https://huggingface.co/tasks/image-to-text) | **Related chapter:** [Structured Information Extraction with VLMs](../patterns/structured-generation/vlm-structured-generation.qmd)
 
 Extract specific fields (shelfmark, author, date, place, subject) directly into a strict JSON schema rather than dumping raw text.
 
-### GLAM use cases
+### GLAM use cases {.unnumbered}
 
 - Turning scanned manuscript index cards into catalogue records with validated fields.
 - Pulling title, publisher, year, and ISBN from born-digital PDFs and title pages.
 - Parsing standardised museum accession registers, shipping manifests, or herbarium labels.
 
-### Candidate open models to test
+### Candidate open models to test {.unnumbered}
 
 | Model | Size & licence | Why it is worth testing |
 |---|---|---|
@@ -1090,13 +1195,13 @@ Extract specific fields (shelfmark, author, date, place, subject) directly into 
 | [`Qwen/Qwen3-VL-8B-Instruct`](https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct) | 8B · `Apache-2.0` | Strong general vision-language candidate when you need structured JSON across messy layouts. |
 | [`small-models-for-glam/index-card-extractor-4b-v0.1`](https://huggingface.co/small-models-for-glam/index-card-extractor-4b-v0.1) | 4B · `Apache-2.0` | GLAM-tuned example showing how a small specialist model can replace larger general VLMs on catalogue cards. |
 
-: {tbl-colwidths="[34,18,48]"}
+: {tbl-colwidths="[38,18,44]"}
 
 **GLAM resources:** [small-models-for-glam organisation](https://huggingface.co/small-models-for-glam)
 
 ::: {.callout-note}
 ## Training your own model with an agent
-Have an agent build a small human-review web UI over 100–200 sample cards/pages, refine your Pydantic schema on real errors, and — if you have tens of thousands of similar records — distil a frontier VLM's verified outputs into a 2B–4B open model.
+Have an agent build a small human-review web UI over 100–200 sample cards/pages, refine your Pydantic schema on real errors, and — if you have tens of thousands of similar records — distil a frontier VLM's verified outputs into a 2B–4B open model. See [Agentic Data and Model Development](../patterns/agentic-workflows.qmd).
 :::
 
 ::: {.callout-tip}
@@ -1104,19 +1209,19 @@ Have an agent build a small human-review web UI over 100–200 sample cards/page
 Keep schemas flat where possible — deeply nested JSON hurts extraction accuracy more than model size. Always measure field-level accuracy on a labelled sample before running over tens of thousands of items.
 :::
 
-## Decision & Routing Models
+## Decision & Routing Models {#decision-and-routing .unnumbered}
 
-**Modality:** Document images & text | **HF Tasks:** [`zero-shot-classification`](https://huggingface.co/tasks/zero-shot-classification) · [`text-classification`](https://huggingface.co/tasks/text-classification) | **Related chapter:** [Distilling Models for Text Classification](../patterns/distillation.qmd)
+**Modality:** Document images & text | **Generic intro (HF Tasks):** [`zero-shot-classification`](https://huggingface.co/tasks/zero-shot-classification) · [`text-classification`](https://huggingface.co/tasks/text-classification) | **Related chapter:** [Distilling Models for Text Classification](../patterns/distillation.qmd)
 
 Small, fast models that make a single concrete routing or triage decision — deciding which pipeline, model tier, or team an item should go to.
 
-### GLAM use cases
+### GLAM use cases {.unnumbered}
 
 - Routing scanned pages: send clean printed pages to cheap fast OCR and escalate messy, degraded, or handwritten pages to a heavier VLM.
 - Triage incoming reader enquiries, digitisation requests, or rights questions to the right department queue.
 - Deciding whether a document matches a collection scope (e.g. scholarly monograph vs administrative form) before running expensive indexing.
 
-### Candidate open models to test
+### Candidate open models to test {.unnumbered}
 
 | Model | Size & licence | Why it is worth testing |
 |---|---|---|
@@ -1124,13 +1229,13 @@ Small, fast models that make a single concrete routing or triage decision — de
 | [`davanstrien/ocr-decision-0.8b`](https://huggingface.co/davanstrien/ocr-decision-0.8b) | 0.8B · `Apache-2.0` | Worked GLAM example: tiny vision-language decision model trained to route document pages to the right OCR tier. |
 | [`Qwen/Qwen3.5-0.8B`](https://huggingface.co/Qwen/Qwen3.5-0.8B) | 0.8B · `Apache-2.0` | Strong compact multimodal base to distil into a custom image-or-text decision model for your own workflow. |
 
-: {tbl-colwidths="[34,18,48]"}
+: {tbl-colwidths="[38,18,44]"}
 
 **GLAM resources:** [small-models-for-glam organisation](https://huggingface.co/small-models-for-glam)
 
 ::: {.callout-note}
 ## Training your own model with an agent
-Decision models are one of the highest-leverage targets for agent-driven distillation: have a coding agent sample a few hundred diverse items, collect labels via a frontier model + quick human audit UI, and fine-tune a 0.6B–0.8B model that runs for pennies per 1,000 items.
+Decision models are one of the highest-leverage targets for agent-driven distillation: have a coding agent sample a few hundred diverse items, collect labels via a frontier model + quick human audit UI, and fine-tune a 0.6B–0.8B model that runs for pennies per 1,000 items. See [Agentic Data and Model Development](../patterns/agentic-workflows.qmd).
 :::
 
 ::: {.callout-tip}
@@ -1138,32 +1243,32 @@ Decision models are one of the highest-leverage targets for agent-driven distill
 Decision models only pay off when routing mistakes are asymmetric and measurable. Check calibration and false-negative rates (e.g. hard pages mistakenly sent to a weak OCR model) on a held-out sample before trusting automated routing.
 :::
 
-## Image Classification & Pre-Filtering
+## Image Classification & Pre-Filtering {#image-classification .unnumbered}
 
-**Modality:** Images | **HF Tasks:** [`image-classification`](https://huggingface.co/tasks/image-classification) | **Related chapter:** [A Tiny Pre-Filter: Skipping Blank Cards](../patterns/index-card-classifier.qmd)
+**Modality:** Images | **Generic intro (HF Tasks):** [`image-classification`](https://huggingface.co/tasks/image-classification) | **Related chapter:** [A Tiny Pre-Filter: Skipping Blank Cards](../patterns/index-card-classifier.qmd)
 
 Sort images into fixed categories (blank vs content, illustrated vs text-only, cover vs interior page) in milliseconds on a CPU.
 
-### GLAM use cases
+### GLAM use cases {.unnumbered}
 
 - Skipping blank backs of index cards or empty digitisation frames before paying for VLM extraction.
 - Flagging which pages of digitised books contain illustrations, maps, or musical notation.
 - Triaging conservation condition or scan quality (blurred, skewed, cut-off) across large batches.
 
-### Candidate open models to test
+### Candidate open models to test {.unnumbered}
 
 | Model | Size & licence | Why it is worth testing |
 |---|---|---|
 | [`small-models-for-glam/index-card-blank-detector`](https://huggingface.co/small-models-for-glam/index-card-blank-detector) | 0.95M · `CC-BY-4.0` | Tiny MobileViT pre-filter (~26 ms/card on CPU) trained on BPL and NLS catalogue cards. |
 | [`small-models-for-glam/historical-illustration-detector`](https://huggingface.co/small-models-for-glam/historical-illustration-detector) | Small vision backbone · `Apache-2.0` | Ready-to-test page-level classifier for spotting illustrated pages in historical books. |
 
-: {tbl-colwidths="[34,18,48]"}
+: {tbl-colwidths="[38,18,44]"}
 
 **GLAM resources:** [small-models-for-glam organisation](https://huggingface.co/small-models-for-glam)
 
 ::: {.callout-note}
 ## Training your own model with an agent
-Ideal first project with a coding agent: combine cheap weak signals (ink density, existing metadata, or zero-shot VLM labels), inspect contact sheets of disagreements, and train a sub-10M vision backbone on a single GPU in minutes.
+Ideal first project with a coding agent: combine cheap weak signals (ink density, existing metadata, or zero-shot VLM labels), inspect contact sheets of disagreements, and train a sub-10M vision backbone on a single GPU in minutes. See [Agentic Data and Model Development](../patterns/agentic-workflows.qmd).
 :::
 
 ::: {.callout-tip}
@@ -1171,19 +1276,19 @@ Ideal first project with a coding agent: combine cheap weak signals (ink density
 Evaluate through the exact inference pipeline you will deploy — small image-preprocessing differences between training and inference can silently flip predictions on edge cases.
 :::
 
-## Object Detection & Layout Cropping
+## Object Detection & Layout Cropping {#object-detection-and-segmentation .unnumbered}
 
-**Modality:** Images | **HF Tasks:** [`object-detection`](https://huggingface.co/tasks/object-detection) · [`image-segmentation`](https://huggingface.co/tasks/image-segmentation) | **Related chapter:** [Extending a Community Model](../patterns/extending-a-community-model.qmd)
+**Modality:** Images | **Generic intro (HF Tasks):** [`object-detection`](https://huggingface.co/tasks/object-detection) · [`image-segmentation`](https://huggingface.co/tasks/image-segmentation) | **Related chapter:** [Extending a Community Model](../patterns/extending-a-community-model.qmd)
 
 Locate bounding boxes or precise masks around regions of interest — illustrations, photographs, individual cards, or page margins.
 
-### GLAM use cases
+### GLAM use cases {.unnumbered}
 
 - Cropping individual catalogue cards out of multi-card scans or binder pages.
 - Extracting illustrations, woodcuts, maps, and photographs from historical newspapers and books.
 - Tightening uneven scanner borders and removing colour bars or rulers from digitised plates.
 
-### Candidate open models to test
+### Candidate open models to test {.unnumbered}
 
 | Model | Size & licence | Why it is worth testing |
 |---|---|---|
@@ -1191,13 +1296,13 @@ Locate bounding boxes or precise masks around regions of interest — illustrati
 | [`small-models-for-glam/bl-crop-tighten-rfdetrseg-clip10`](https://huggingface.co/small-models-for-glam/bl-crop-tighten-rfdetrseg-clip10) | RF-DETR Seg · `Apache-2.0` | Segmentation candidate for tightening crops on historical book and plate scans. |
 | [`small-models-for-glam/index-card-detector-v5`](https://huggingface.co/small-models-for-glam/index-card-detector-v5) | YOLO11 · `AGPL-3.0` | Multi-collection archival index card detector (extended from the NLS baseline); note AGPL-3.0 licence. |
 
-: {tbl-colwidths="[34,18,48]"}
+: {tbl-colwidths="[38,18,44]"}
 
 **GLAM resources:** [NLS archival index card detector (original baseline)](https://huggingface.co/NationalLibraryOfScotland/archival-index-card-detector)
 
 ::: {.callout-note}
 ## Training your own model with an agent
-Start from an existing community detector rather than labelling from scratch: ask an agent to run it on your collection, generate visual contact sheets of missed boxes and false positives, and fine-tune with 50–150 corrected examples plus hard negatives.
+Start from an existing community detector rather than labelling from scratch: ask an agent to run it on your collection, generate visual contact sheets of missed boxes and false positives, and fine-tune with 50–150 corrected examples plus hard negatives. See [Agentic Data and Model Development](../patterns/agentic-workflows.qmd).
 :::
 
 ::: {.callout-tip}
@@ -1205,19 +1310,19 @@ Start from an existing community detector rather than labelling from scratch: as
 Check model licences carefully — Ultralytics YOLO fine-tunes typically inherit AGPL-3.0, while RF-DETR and DETR models are Apache-2.0. Always test on 'negative' pages (covers, blank pages, text-only pages) so the detector does not fire on noise.
 :::
 
-## Text & Zero-Shot Classification
+## Text & Zero-Shot Classification {#text-and-zero-shot-classification .unnumbered}
 
-**Modality:** Text | **HF Tasks:** [`text-classification`](https://huggingface.co/tasks/text-classification) · [`zero-shot-classification`](https://huggingface.co/tasks/zero-shot-classification) | **Related chapter:** [Classical AI](../patterns/classical-ai.qmd)
+**Modality:** Text | **Generic intro (HF Tasks):** [`text-classification`](https://huggingface.co/tasks/text-classification) · [`zero-shot-classification`](https://huggingface.co/tasks/zero-shot-classification) | **Related chapter:** [Classical AI](../patterns/classical-ai.qmd)
 
 Assign subject terms, genres, or quality flags to catalogue descriptions and records without paying LLM-per-row costs.
 
-### GLAM use cases
+### GLAM use cases {.unnumbered}
 
 - Suggesting controlled-vocabulary style, genre, or subject tags from free-text descriptions.
 - Flagging incomplete, noisy, or low-confidence legacy metadata records for curator review.
 - Sorting digitised correspondence, pamphlets, or clippings into broad topical buckets.
 
-### Candidate open models to test
+### Candidate open models to test {.unnumbered}
 
 | Model | Size & licence | Why it is worth testing |
 |---|---|---|
@@ -1225,13 +1330,13 @@ Assign subject terms, genres, or quality flags to catalogue descriptions and rec
 | [`answerdotai/ModernBERT-base`](https://huggingface.co/answerdotai/ModernBERT-base) | 149M · `Apache-2.0` | Fast, long-context (8k tokens) encoder backbone to fine-tune once you have labelled examples. |
 | [`small-models-for-glam/cultural_heritage_metadata_accuracy`](https://huggingface.co/small-models-for-glam/cultural_heritage_metadata_accuracy) | Small encoder · `MIT` | Worked GLAM example scoring cultural heritage metadata quality. |
 
-: {tbl-colwidths="[34,18,48]"}
+: {tbl-colwidths="[38,18,44]"}
 
 **GLAM resources:** [National Gallery style classification dataset](https://huggingface.co/datasets/wrmthorne/National_Gallery_style_classification)
 
 ::: {.callout-note}
 ## Training your own model with an agent
-Ask a coding agent to train a TF-IDF + logistic regression baseline first, inspect the top weighted words for shortcut learning, and only step up to ModernBERT fine-tuning once you have a clean held-out split.
+Ask a coding agent to train a TF-IDF + logistic regression baseline first, inspect the top weighted words for shortcut learning, and only step up to ModernBERT fine-tuning once you have a clean held-out split. See [Agentic Data and Model Development](../patterns/agentic-workflows.qmd).
 :::
 
 ::: {.callout-tip}
@@ -1239,32 +1344,32 @@ Ask a coding agent to train a TF-IDF + logistic regression baseline first, inspe
 Start even simpler if you have labelled data: TF-IDF + logistic regression takes seconds to train and lets you inspect which words drive predictions (catching shortcuts like artist names standing in for style). Report macro F1 alongside accuracy on imbalanced vocabularies.
 :::
 
-## Named Entity Recognition & PII Screening
+## Named Entity Recognition & PII Screening {#ner-and-pii .unnumbered}
 
-**Modality:** Text | **HF Tasks:** [`token-classification`](https://huggingface.co/tasks/token-classification)
+**Modality:** Text | **Generic intro (HF Tasks):** [`token-classification`](https://huggingface.co/tasks/token-classification)
 
 Spot people, places, organisations, dates, shelfmarks, or sensitive personal data (PII) inside OCR text, finding aids, and born-digital archives.
 
-### GLAM use cases
+### GLAM use cases {.unnumbered}
 
 - Indexing personal names, locations, and institutions across digitised newspapers and correspondence.
 - Pre-screening born-digital email archives and modern records for personal data before opening access.
 - Extracting structured entities from unstructured archival scope-and-content notes.
 
-### Candidate open models to test
+### Candidate open models to test {.unnumbered}
 
 | Model | Size & licence | Why it is worth testing |
 |---|---|---|
 | [`fastino/gliner2.5-multi-v1`](https://huggingface.co/fastino/gliner2.5-multi-v1) | Compact encoder · `Apache-2.0` | Multilingual zero-shot NER — pass your own GLAM entity types (e.g. shelfmark, printer, parish) without retraining. |
 | [`fastino/gliner2-privacy-filter-PII-multi`](https://huggingface.co/fastino/gliner2-privacy-filter-PII-multi) | Compact encoder · `Apache-2.0` | Multilingual PII detector worth testing for sensitivity-review triage on modern born-digital collections. |
 
-: {tbl-colwidths="[34,18,48]"}
+: {tbl-colwidths="[38,18,44]"}
 
 **GLAM resources:** [BigLAM datasets on Hugging Face](https://huggingface.co/biglam)
 
 ::: {.callout-note}
 ## Training your own model with an agent
-Zero-shot GLiNER gets you moving immediately; when domain entities (e.g. historical printers or local place names) miss, have an agent collect disagreements between two models for quick human correction and fine-tune a small NER checkpoint.
+Zero-shot GLiNER gets you moving immediately; when domain entities (e.g. historical printers or local place names) miss, have an agent collect disagreements between two models for quick human correction and fine-tune a small NER checkpoint. See [Agentic Data and Model Development](../patterns/agentic-workflows.qmd).
 :::
 
 ::: {.callout-tip}
@@ -1272,19 +1377,19 @@ Zero-shot GLiNER gets you moving immediately; when domain entities (e.g. histori
 OCR noise (broken hyphens, historical spelling variants, long-s) degrades off-the-shelf NER quickly. For sensitivity/PII review, treat model output as triage that surfaces candidates for archivists — never as a sole gate for public release.
 :::
 
-## Embeddings & Semantic Search
+## Embeddings & Semantic Search {#embeddings-and-semantic-search .unnumbered}
 
-**Modality:** Text | **HF Tasks:** [`feature-extraction`](https://huggingface.co/tasks/feature-extraction) · [`sentence-similarity`](https://huggingface.co/tasks/sentence-similarity) | **Related chapter:** [Semantic Search](../patterns/semantic-search.qmd)
+**Modality:** Text | **Generic intro (HF Tasks):** [`feature-extraction`](https://huggingface.co/tasks/feature-extraction) · [`sentence-similarity`](https://huggingface.co/tasks/sentence-similarity) | **Related chapter:** [Semantic Search](../patterns/semantic-search.qmd)
 
 Turn catalogue records, finding aids, or page chunks into vectors so readers can search by meaning across differing cataloguing conventions and languages.
 
-### GLAM use cases
+### GLAM use cases {.unnumbered}
 
 - Cross-lingual discovery across multilingual collections where keyword search misses synonyms or translations.
 - Finding related items, duplicate records, or candidate authority-file matches across collections.
 - Pairing semantic retrieval with traditional keyword (BM25) search for hybrid discovery.
 
-### Candidate open models to test
+### Candidate open models to test {.unnumbered}
 
 | Model | Size & licence | Why it is worth testing |
 |---|---|---|
@@ -1292,11 +1397,11 @@ Turn catalogue records, finding aids, or page chunks into vectors so readers can
 | [`Qwen/Qwen3-Embedding-0.6B`](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B) | 0.6B · `Apache-2.0` | Compact, high-scoring multilingual embedding candidate that stays lightweight to host. |
 | [`google/embeddinggemma-2`](https://huggingface.co/google/embeddinggemma-2) | Compact encoder · `Apache-2.0` | Apache-2.0 successor in the EmbeddingGemma line for fast local or CPU indexing. |
 
-: {tbl-colwidths="[34,18,48]"}
+: {tbl-colwidths="[38,18,44]"}
 
 ::: {.callout-note}
 ## Training your own model with an agent
-Rarely needs custom training at MVP stage — focus agent time on writing a small retrieval benchmark (20–50 real reference queries + expected catalogue records) so you can compare 2–3 off-the-shelf embedders and hybrid BM25 weights empirically.
+Rarely needs custom training at MVP stage — focus agent time on writing a small retrieval benchmark (20–50 real reference queries + expected catalogue records) so you can compare 2–3 off-the-shelf embedders and hybrid BM25 weights empirically. See [Agentic Data and Model Development](../patterns/agentic-workflows.qmd).
 :::
 
 ::: {.callout-tip}
@@ -1304,19 +1409,19 @@ Rarely needs custom training at MVP stage — focus agent time on writing a smal
 Pure semantic search is bad at exact identifiers (shelfmarks, call numbers, rare personal names). Always combine embeddings with keyword/BM25 search rather than replacing catalogue search.
 :::
 
-## Audio & Oral History Transcription
+## Audio & Oral History Transcription {#audio-transcription .unnumbered}
 
-**Modality:** Audio | **HF Tasks:** [`automatic-speech-recognition`](https://huggingface.co/tasks/automatic-speech-recognition)
+**Modality:** Audio | **Generic intro (HF Tasks):** [`automatic-speech-recognition`](https://huggingface.co/tasks/automatic-speech-recognition)
 
 Transcribe oral histories, lectures, radio broadcasts, and AV holdings with word-level timestamps so audio collections become searchable.
 
-### GLAM use cases
+### GLAM use cases {.unnumbered}
 
 - Creating searchable draft transcripts and subtitles (.srt) for oral history interviews.
 - Generating time-aligned transcripts to help archivists index long uncatalogued AV tapes.
 - Running batch transcription on-premise for restricted or sensitive recordings that cannot leave institutional networks.
 
-### Candidate open models to test
+### Candidate open models to test {.unnumbered}
 
 | Model | Size & licence | Why it is worth testing |
 |---|---|---|
@@ -1324,11 +1429,11 @@ Transcribe oral histories, lectures, radio broadcasts, and AV holdings with word
 | [`openai/whisper-large-v3-turbo`](https://huggingface.co/openai/whisper-large-v3-turbo) | 809M · `MIT` | Broad language coverage (~99 languages), fast inference, and mature local/CPU ecosystem (whisper.cpp, faster-whisper). |
 | [`CohereLabs/cohere-transcribe-2.0-nano`](https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano) | 456M · `Apache-2.0` | Very fast lightweight candidate for clean speech recordings (test carefully on noisy archival tape before choosing over the 2B tier). |
 
-: {tbl-colwidths="[34,18,48]"}
+: {tbl-colwidths="[38,18,44]"}
 
 ::: {.callout-note}
 ## Training your own model with an agent
-Start by having a coding agent run 2–3 open ASR models on 5–10 minutes of your noisiest real recordings and compare word error rate + skipped openings. Only consider LoRA fine-tuning if you have strong regional accents or specialist terminology and several hours of verified transcripts.
+Start by having a coding agent run 2–3 open ASR models on 5–10 minutes of your noisiest real recordings and compare word error rate + skipped openings. Only consider LoRA fine-tuning if you have strong regional accents or specialist terminology and several hours of verified transcripts. See [Agentic Data and Model Development](../patterns/agentic-workflows.qmd).
 :::
 
 ::: {.callout-tip}
@@ -1338,6 +1443,6 @@ Tiny ASR models can silently skip long stretches of noisy historical recordings 
 
 :::
 
-## How This Page Is Maintained
+## How This Page Is Maintained {.unnumbered}
 
 The task catalogue lives in [`tasks/glam-tasks.yml`](https://github.com/davanstrien/ai-patterns-for-glam/blob/main/tasks/glam-tasks.yml) and is rendered into this page by `scripts/build_tasks_qmd.py`. Separating the editorial GLAM framing (`glam_use_cases`, `watch_outs`) from the candidate model list (`recommended_models`, licences, verification dates) makes it straightforward to check links, licences, and newer small open models on a schedule via pull requests — with a human editor reviewing every change before merge.

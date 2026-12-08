@@ -25,9 +25,14 @@ tasks:
       - "Extracting tables from historical directories, statistical reports, and catalogues."
     recommended_models:
       - repo_id: "lightonai/LightOnOCR-3-0.8B"
-        size: "0.8B"
+        size: "0.85B"
         license: "Apache-2.0"
         why: "Fast, low-cost candidate to test on typed and clean printed pages; runs comfortably on a single modest GPU."
+        verified_date: "2026-12-08"
+      - repo_id: "tiiuae/Falcon-OCR"
+        size: "270M"
+        license: "Apache-2.0"
+        why: "Very compact OCR candidate (~270M params) worth testing when CPU speed or high throughput on printed historical pages matters."
         verified_date: "2026-12-08"
       - repo_id: "PaddlePaddle/PaddleOCR-VL-1.8"
         size: "0.96B"
@@ -59,8 +64,8 @@ tasks:
     title: "Structured Information Extraction"
     modality: "Document images & text"
     hf_task_slugs:
-      - image-to-text
       - image-text-to-text
+      - image-to-text
     summary: "Extract specific fields (shelfmark, author, date, place, subject) directly into a strict JSON schema rather than dumping raw text."
     glam_use_cases:
       - "Turning scanned manuscript index cards into catalogue records with validated fields."
