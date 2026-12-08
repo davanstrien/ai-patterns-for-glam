@@ -791,6 +791,7 @@ def build_explorer_block(data: dict) -> str:
 
   /* Keep clean Markdown tables for PDF/print and search indexing; show interactive UI on screen */
   .glam-print-only {{ display: none; }}
+  .glam-print-only.is-revealed {{ display: block; margin-top: 2rem; }}
   @media print {{
     .glam-explorer, .glam-backdrop, .glam-drawer {{ display: none !important; }}
     .glam-print-only {{ display: block !important; }}
@@ -798,8 +799,8 @@ def build_explorer_block(data: dict) -> str:
 </style>
 <noscript>
   <style>
+    .glam-explorer, .glam-backdrop, .glam-drawer {{ display: none !important; }}
     .glam-print-only {{ display: block !important; }}
-    .glam-controls, .glam-status, .glam-open-hint {{ display: none !important; }}
   </style>
 </noscript>
 
@@ -1100,6 +1101,15 @@ def build_explorer_block(data: dict) -> str:
 
   function syncFromHash() {{
     const id = window.location.hash.replace(/^#/, "");
+    const printRef = document.querySelector(".glam-print-only");
+    if (id === "quick-reference" && printRef) {{
+      if (activeTaskId) closeDrawer(false);
+      printRef.classList.add("is-revealed");
+      const target = document.getElementById("quick-reference");
+      if (target) target.scrollIntoView({{ behavior: "smooth", block: "start" }});
+      return;
+    }}
+    if (printRef) printRef.classList.remove("is-revealed");
     const found = DATA.tasks.find((t) => t.id === id);
     if (found) {{
       const card = gridEl.querySelector(`[data-task-id="${{CSS.escape(found.id)}}"]`);
