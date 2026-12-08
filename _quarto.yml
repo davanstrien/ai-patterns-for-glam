@@ -16,7 +16,11 @@ jupyter:
 
 book:
   title: "AI Design Patterns for Information Professionals"
-  author: "Daniel van Strien"
+  author:
+    - name: Daniel van Strien
+      affiliation: Hugging Face
+    - name: William Thorne
+      affiliation: University of Sheffield · National Gallery
   date: today
   repo-url: https://github.com/davanstrien/ai-patterns-for-glam
   repo-branch: main

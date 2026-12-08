@@ -1,4 +1,4 @@
-.PHONY: help render preview publish clean
+.PHONY: help render preview publish pdf clean
 
 # Configuration
 SPACE_ID := davanstrien/ai-patterns-for-glam
@@ -9,6 +9,7 @@ help:
 	@echo "Available commands:"
 	@echo "  make render     - Render the book locally"
 	@echo "  make preview    - Render and preview in browser"
+	@echo "  make pdf        - Build an accessible tagged PDF snapshot from the live book"
 	@echo "  make publish    - Render and upload to Hugging Face Space"
 	@echo "  make clean      - Remove rendered files"
 
@@ -41,3 +42,7 @@ clean:
 	rm -rf $(BOOK_DIR)
 	rm -rf .quarto
 	@echo "✨ Clean!"
+
+pdf:
+	@echo "📄 Building accessible tagged PDF snapshot..."
+	node scripts/build_pdf.mjs

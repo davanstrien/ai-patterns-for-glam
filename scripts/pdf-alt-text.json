@@ -1,0 +1,28 @@
+{
+  "images": {
+    "assets/workshop-slides/quickfix.jpg": "Meme showing a quick fix solution.",
+    "vlm-structured-generation_files/figure-html/cell-3-output-1.png": "Scanned British Library reference-division catalogue card, a sample input for vision-language structured extraction.",
+    "vlm-structured-generation_files/figure-html/cell-4-output-1.png": "Scanned catalogue card sample shown during the structured-extraction walkthrough.",
+    "vlm-structured-generation_files/figure-html/cell-5-output-1.png": "Scanned handwritten catalogue card, a sample input for structured extraction.",
+    "vlm-structured-generation_files/figure-html/cell-9-output-1.png": "Scanned British Library reference-division catalogue card used as a structured-extraction example.",
+    "vlm-structured-generation_files/figure-html/cell-11-output-1.png": "Scanned British Library reference-division catalogue card used as a structured-extraction example.",
+    "vlm-structured-generation_files/figure-html/cell-15-output-1.png": "Scanned catalogue card sample shown during the structured-extraction walkthrough.",
+    "vlm-structured-generation_files/figure-html/cell-16-output-1.png": "Scanned British Library reference-division catalogue card used as a structured-extraction example.",
+    "vlm-structured-generation_files/figure-html/cell-21-output-1.png": "Scanned British Library reference-division catalogue card used as a structured-extraction example.",
+    "classical-ai_files/figure-html/cell-4-output-1.png": "Horizontal bar chart showing how often each of 23 artistic styles appears in the National Gallery training set, heavily imbalanced with Baroque and High Renaissance dominating and rare styles appearing only a handful of times.",
+    "assets/index-card-classifier/card-types.png": "Side-by-side comparison of a blank index card — bare stock with just a punch-hole — and a content card carrying a printed form and text.",
+    "assets/index-card-classifier/predictions-duke.png": "Grid of the classifier’s blank-versus-content predictions on unseen catalogue cards from Duke University’s Rubenstein Library, an out-of-distribution collection.",
+    "assets/extending-a-community-model/navy_9card_grid.jpg": "A US Navy Nurse Corps biographical record sheet showing nine separate index cards arranged in a three-by-three grid on one scan.",
+    "assets/extending-a-community-model/bpl_typed_single.jpg": "A single pre-cropped typed Boston Public Library catalogue card that fills the frame.",
+    "assets/extending-a-community-model/rubenstein_handwritten.jpg": "A single pre-cropped handwritten manuscript catalogue card from Duke’s Rubenstein Library.",
+    "assets/extending-a-community-model/navy_stack.jpg": "A scan showing a vertical stack of Navy biographical record cards on one page.",
+    "assets/extending-a-community-model/nls_no_card.jpg": "An NLS Advocates Library binder cover containing no catalogue cards — a negative example for the blank-card detector.",
+    "evaluating-ai-outputs_files/figure-html/cell-3-output-2.png": "Cover page of the academic book “Migration in the Southern Balkans” (Springer / IMISCOE Research Series), used as a sample page for the metadata-extraction evaluation.",
+    "evaluating-ai-outputs_files/figure-html/fig-title-results-output-1.png": "Two-panel figure on title extraction: a horizontal bar chart of accuracy by model (vision-language Qwen3-VL models reach about 99%, text-only models about 89–90%) and a scatter plot of accuracy versus model size.",
+    "evaluating-ai-outputs_files/figure-html/fig-full-results-output-1.png": "Two-panel figure on full metadata extraction: a horizontal bar chart of LLM-judged scores by model (top models around 0.78–0.79) and a bar chart comparing text-only (about 0.71) with vision-language (about 0.80) approaches."
+  },
+  "diagrams": {
+    "patterns/structured-generation/intro.html#0": "Flowchart showing the structured document processing pipeline: Document Image to VLM + Schema to Structured JSON to Catalogue/Database.",
+    "patterns/index-card-classifier.html#0": "Flowchart showing the agentic blank-card pre-filter workflow: bootstrapping labels from weak signals, human review at gates, training a 0.95M-parameter CPU pre-filter, skipping blank cards, and sending non-blank cards to a vision-language model for metadata extraction."
+  }
+}
