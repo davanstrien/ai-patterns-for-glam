@@ -1,0 +1,323 @@
+# AI Tasks for GLAM — structured catalogue behind tasks/glam-tasks.qmd
+#
+# Field ownership (for scheduled agent curation PRs):
+#   HUMAN-OWNED (do not rewrite without flagging in the PR description):
+#     - title, summary, glam_use_cases, watch_outs, agent_training_hint, book_chapter
+#   AGENT-MAINTAINED (refresh via `hf` CLI against live Hub state):
+#     - last_reviewed, recommended_models, glam_resources
+#
+# Regenerate the Quarto chapter after edits:
+#   uv run scripts/build_tasks_qmd.py
+
+schema_version: 1
+last_reviewed: "2026-12-08"
+
+tasks:
+  - id: ocr-and-layout
+    title: "OCR & Layout Extraction"
+    modality: "Document images"
+    hf_task_slugs:
+      - image-text-to-text
+    summary: "Turn scanned books, newspapers, letters, and archival pages into structured Markdown or HTML while preserving columns, tables, and reading order."
+    glam_use_cases:
+      - "Re-OCRing legacy historical print and newspapers where older engines scramble multi-column layouts."
+      - "Converting typed transcriptions, finding aids, and administrative records into clean Markdown for search and RAG."
+      - "Extracting tables from historical directories, statistical reports, and catalogues."
+    recommended_models:
+      - repo_id: "lightonai/LightOnOCR-3-0.8B"
+        size: "0.8B"
+        license: "Apache-2.0"
+        why: "Fast, low-cost candidate to test on typed and clean printed pages; runs comfortably on a single modest GPU."
+        verified_date: "2026-12-08"
+      - repo_id: "PaddlePaddle/PaddleOCR-VL-1.8"
+        size: "0.96B"
+        license: "Apache-2.0"
+        why: "Strong on historical print, multi-column layouts, and multilingual/Latin pages."
+        verified_date: "2026-12-08"
+      - repo_id: "ibm-granite/granite-docling-v2-2b"
+        size: "2B"
+        license: "Apache-2.0"
+        why: "Good candidate when structured document layout tags and downstream parsing matter."
+        verified_date: "2026-12-08"
+      - repo_id: "lightonai/LightOnOCR-3-4B"
+        size: "4B"
+        license: "Apache-2.0"
+        why: "Step-up candidate when the 0.8B tier struggles on noisier scans or cursive handwriting."
+        verified_date: "2026-12-08"
+    glam_resources:
+      - label: "BHL Historical OCR Leaderboard"
+        url: "https://huggingface.co/spaces/finebooks/bhl-ocr-leaderboard"
+      - label: "BigLAM datasets on Hugging Face"
+        url: "https://huggingface.co/biglam"
+    watch_outs: "Model rankings flip depending on material — always run 2–3 models on a small sample of your own scans first. Small general OCR VLMs still hit a steep cliff on medieval paleography and heavy abbreviations, where dedicated HTR tools (such as Kraken with CATMuS Medieval) remain much more reliable."
+    agent_training_hint: "Usually you should evaluate off-the-shelf OCR models before fine-tuning. If your collection has a distinctive script or house typography and you have even 200–500 aligned page transcriptions, a coding agent can align image/text pairs, check for leakage, and run a LoRA fine-tune on a 0.8B–4B VLM in a single GPU job."
+    book_chapter:
+      label: "VLM-Based OCR"
+      path: "../patterns/vlm-ocr.qmd"
+
+  - id: structured-extraction
+    title: "Structured Information Extraction"
+    modality: "Document images & text"
+    hf_task_slugs:
+      - image-to-text
+      - image-text-to-text
+    summary: "Extract specific fields (shelfmark, author, date, place, subject) directly into a strict JSON schema rather than dumping raw text."
+    glam_use_cases:
+      - "Turning scanned manuscript index cards into catalogue records with validated fields."
+      - "Pulling title, publisher, year, and ISBN from born-digital PDFs and title pages."
+      - "Parsing standardised museum accession registers, shipping manifests, or herbarium labels."
+    recommended_models:
+      - repo_id: "numind/NuExtract3"
+        size: "4B"
+        license: "Apache-2.0"
+        why: "Purpose-built for schema-constrained extraction from images and text; works best with flat schemas."
+        verified_date: "2026-12-08"
+      - repo_id: "Qwen/Qwen3-VL-8B-Instruct"
+        size: "8B"
+        license: "Apache-2.0"
+        why: "Strong general vision-language candidate when you need structured JSON across messy layouts."
+        verified_date: "2026-12-08"
+      - repo_id: "small-models-for-glam/index-card-extractor-4b-v0.1"
+        size: "4B"
+        license: "Apache-2.0"
+        why: "GLAM-tuned example showing how a small specialist model can replace larger general VLMs on catalogue cards."
+        verified_date: "2026-12-08"
+    glam_resources:
+      - label: "small-models-for-glam organisation"
+        url: "https://huggingface.co/small-models-for-glam"
+    watch_outs: "Keep schemas flat where possible — deeply nested JSON hurts extraction accuracy more than model size. Always measure field-level accuracy on a labelled sample before running over tens of thousands of items."
+    agent_training_hint: "Have an agent build a small human-review web UI over 100–200 sample cards/pages, refine your Pydantic schema on real errors, and — if you have tens of thousands of similar records — distil a frontier VLM's verified outputs into a 2B–4B open model."
+    book_chapter:
+      label: "Structured Information Extraction with VLMs"
+      path: "../patterns/structured-generation/vlm-structured-generation.qmd"
+
+  - id: decision-and-routing
+    title: "Decision & Routing Models"
+    modality: "Document images & text"
+    hf_task_slugs:
+      - zero-shot-classification
+      - text-classification
+    summary: "Small, fast models that make a single concrete routing or triage decision — deciding which pipeline, model tier, or team an item should go to."
+    glam_use_cases:
+      - "Routing scanned pages: send clean printed pages to cheap fast OCR and escalate messy, degraded, or handwritten pages to a heavier VLM."
+      - "Triage incoming reader enquiries, digitisation requests, or rights questions to the right department queue."
+      - "Deciding whether a document matches a collection scope (e.g. scholarly monograph vs administrative form) before running expensive indexing."
+    recommended_models:
+      - repo_id: "fastino/GLiNER2.5-Decide"
+        size: "Compact encoder"
+        license: "Apache-2.0"
+        why: "Purpose-built zero-shot decision/routing encoder for text — define clear natural-language routing criteria without training data first."
+        verified_date: "2026-12-08"
+      - repo_id: "davanstrien/ocr-decision-0.8b"
+        size: "0.8B"
+        license: "Apache-2.0"
+        why: "Worked GLAM example: tiny vision-language decision model trained to route document pages to the right OCR tier."
+        verified_date: "2026-12-08"
+      - repo_id: "Qwen/Qwen3.5-0.8B"
+        size: "0.8B"
+        license: "Apache-2.0"
+        why: "Strong compact multimodal base to distil into a custom image-or-text decision model for your own workflow."
+        verified_date: "2026-12-08"
+    glam_resources:
+      - label: "small-models-for-glam organisation"
+        url: "https://huggingface.co/small-models-for-glam"
+    watch_outs: "Decision models only pay off when routing mistakes are asymmetric and measurable. Check calibration and false-negative rates (e.g. hard pages mistakenly sent to a weak OCR model) on a held-out sample before trusting automated routing."
+    agent_training_hint: "Decision models are one of the highest-leverage targets for agent-driven distillation: have a coding agent sample a few hundred diverse items, collect labels via a frontier model + quick human audit UI, and fine-tune a 0.6B–0.8B model that runs for pennies per 1,000 items."
+    book_chapter:
+      label: "Distilling Models for Text Classification"
+      path: "../patterns/distillation.qmd"
+
+  - id: image-classification
+    title: "Image Classification & Pre-Filtering"
+    modality: "Images"
+    hf_task_slugs:
+      - image-classification
+    summary: "Sort images into fixed categories (blank vs content, illustrated vs text-only, cover vs interior page) in milliseconds on a CPU."
+    glam_use_cases:
+      - "Skipping blank backs of index cards or empty digitisation frames before paying for VLM extraction."
+      - "Flagging which pages of digitised books contain illustrations, maps, or musical notation."
+      - "Triaging conservation condition or scan quality (blurred, skewed, cut-off) across large batches."
+    recommended_models:
+      - repo_id: "small-models-for-glam/index-card-blank-detector"
+        size: "0.95M"
+        license: "CC-BY-4.0"
+        why: "Tiny MobileViT pre-filter (~26 ms/card on CPU) trained on BPL and NLS catalogue cards."
+        verified_date: "2026-12-08"
+      - repo_id: "small-models-for-glam/historical-illustration-detector"
+        size: "Small vision backbone"
+        license: "Apache-2.0"
+        why: "Ready-to-test page-level classifier for spotting illustrated pages in historical books."
+        verified_date: "2026-12-08"
+    glam_resources:
+      - label: "small-models-for-glam organisation"
+        url: "https://huggingface.co/small-models-for-glam"
+    watch_outs: "Evaluate through the exact inference pipeline you will deploy — small image-preprocessing differences between training and inference can silently flip predictions on edge cases."
+    agent_training_hint: "Ideal first project with a coding agent: combine cheap weak signals (ink density, existing metadata, or zero-shot VLM labels), inspect contact sheets of disagreements, and train a sub-10M vision backbone on a single GPU in minutes."
+    book_chapter:
+      label: "A Tiny Pre-Filter: Skipping Blank Cards"
+      path: "../patterns/index-card-classifier.qmd"
+
+  - id: object-detection-and-segmentation
+    title: "Object Detection & Layout Cropping"
+    modality: "Images"
+    hf_task_slugs:
+      - object-detection
+      - image-segmentation
+    summary: "Locate bounding boxes or precise masks around regions of interest — illustrations, photographs, individual cards, or page margins."
+    glam_use_cases:
+      - "Cropping individual catalogue cards out of multi-card scans or binder pages."
+      - "Extracting illustrations, woodcuts, maps, and photographs from historical newspapers and books."
+      - "Tightening uneven scanner borders and removing colour bars or rulers from digitised plates."
+    recommended_models:
+      - repo_id: "small-models-for-glam/britannica-illustration-detector-seg-v2"
+        size: "Compact detector"
+        license: "Apache-2.0"
+        why: "Permissively licensed illustration detector for historical printed pages."
+        verified_date: "2026-12-08"
+      - repo_id: "small-models-for-glam/bl-crop-tighten-rfdetrseg-clip10"
+        size: "RF-DETR Seg"
+        license: "Apache-2.0"
+        why: "Segmentation candidate for tightening crops on historical book and plate scans."
+        verified_date: "2026-12-08"
+      - repo_id: "small-models-for-glam/index-card-detector-v5"
+        size: "YOLO11"
+        license: "AGPL-3.0"
+        why: "Multi-collection archival index card detector (extended from the NLS baseline); note AGPL-3.0 licence."
+        verified_date: "2026-12-08"
+    glam_resources:
+      - label: "NLS archival index card detector (original baseline)"
+        url: "https://huggingface.co/NationalLibraryOfScotland/archival-index-card-detector"
+    watch_outs: "Check model licences carefully — Ultralytics YOLO fine-tunes typically inherit AGPL-3.0, while RF-DETR and DETR models are Apache-2.0. Always test on 'negative' pages (covers, blank pages, text-only pages) so the detector does not fire on noise."
+    agent_training_hint: "Start from an existing community detector rather than labelling from scratch: ask an agent to run it on your collection, generate visual contact sheets of missed boxes and false positives, and fine-tune with 50–150 corrected examples plus hard negatives."
+    book_chapter:
+      label: "Extending a Community Model"
+      path: "../patterns/extending-a-community-model.qmd"
+
+  - id: text-and-zero-shot-classification
+    title: "Text & Zero-Shot Classification"
+    modality: "Text"
+    hf_task_slugs:
+      - text-classification
+      - zero-shot-classification
+    summary: "Assign subject terms, genres, or quality flags to catalogue descriptions and records without paying LLM-per-row costs."
+    glam_use_cases:
+      - "Suggesting controlled-vocabulary style, genre, or subject tags from free-text descriptions."
+      - "Flagging incomplete, noisy, or low-confidence legacy metadata records for curator review."
+      - "Sorting digitised correspondence, pamphlets, or clippings into broad topical buckets."
+    recommended_models:
+      - repo_id: "fastino/gliner2.5-base-v1"
+        size: "Base encoder"
+        license: "Apache-2.0"
+        why: "Zero-shot and multi-task encoder worth testing when you want to start from label descriptions before building a large training set."
+        verified_date: "2026-12-08"
+      - repo_id: "answerdotai/ModernBERT-base"
+        size: "149M"
+        license: "Apache-2.0"
+        why: "Fast, long-context (8k tokens) encoder backbone to fine-tune once you have labelled examples."
+        verified_date: "2026-12-08"
+      - repo_id: "small-models-for-glam/cultural_heritage_metadata_accuracy"
+        size: "Small encoder"
+        license: "MIT"
+        why: "Worked GLAM example scoring cultural heritage metadata quality."
+        verified_date: "2026-12-08"
+    glam_resources:
+      - label: "National Gallery style classification dataset"
+        url: "https://huggingface.co/datasets/wrmthorne/National_Gallery_style_classification"
+    watch_outs: "Start even simpler if you have labelled data: TF-IDF + logistic regression takes seconds to train and lets you inspect which words drive predictions (catching shortcuts like artist names standing in for style). Report macro F1 alongside accuracy on imbalanced vocabularies."
+    agent_training_hint: "Ask a coding agent to train a TF-IDF + logistic regression baseline first, inspect the top weighted words for shortcut learning, and only step up to ModernBERT fine-tuning once you have a clean held-out split."
+    book_chapter:
+      label: "Classical AI"
+      path: "../patterns/classical-ai.qmd"
+
+  - id: ner-and-pii
+    title: "Named Entity Recognition & PII Screening"
+    modality: "Text"
+    hf_task_slugs:
+      - token-classification
+    summary: "Spot people, places, organisations, dates, shelfmarks, or sensitive personal data (PII) inside OCR text, finding aids, and born-digital archives."
+    glam_use_cases:
+      - "Indexing personal names, locations, and institutions across digitised newspapers and correspondence."
+      - "Pre-screening born-digital email archives and modern records for personal data before opening access."
+      - "Extracting structured entities from unstructured archival scope-and-content notes."
+    recommended_models:
+      - repo_id: "fastino/gliner2.5-multi-v1"
+        size: "Compact encoder"
+        license: "Apache-2.0"
+        why: "Multilingual zero-shot NER — pass your own GLAM entity types (e.g. shelfmark, printer, parish) without retraining."
+        verified_date: "2026-12-08"
+      - repo_id: "fastino/gliner2-privacy-filter-PII-multi"
+        size: "Compact encoder"
+        license: "Apache-2.0"
+        why: "Multilingual PII detector worth testing for sensitivity-review triage on modern born-digital collections."
+        verified_date: "2026-12-08"
+    glam_resources:
+      - label: "BigLAM datasets on Hugging Face"
+        url: "https://huggingface.co/biglam"
+    watch_outs: "OCR noise (broken hyphens, historical spelling variants, long-s) degrades off-the-shelf NER quickly. For sensitivity/PII review, treat model output as triage that surfaces candidates for archivists — never as a sole gate for public release."
+    agent_training_hint: "Zero-shot GLiNER gets you moving immediately; when domain entities (e.g. historical printers or local place names) miss, have an agent collect disagreements between two models for quick human correction and fine-tune a small NER checkpoint."
+    book_chapter: null
+
+  - id: embeddings-and-semantic-search
+    title: "Embeddings & Semantic Search"
+    modality: "Text"
+    hf_task_slugs:
+      - feature-extraction
+      - sentence-similarity
+    summary: "Turn catalogue records, finding aids, or page chunks into vectors so readers can search by meaning across differing cataloguing conventions and languages."
+    glam_use_cases:
+      - "Cross-lingual discovery across multilingual collections where keyword search misses synonyms or translations."
+      - "Finding related items, duplicate records, or candidate authority-file matches across collections."
+      - "Pairing semantic retrieval with traditional keyword (BM25) search for hybrid discovery."
+    recommended_models:
+      - repo_id: "BAAI/bge-m3"
+        size: "568M"
+        license: "MIT"
+        why: "Proven multilingual dense + sparse hybrid embedder covering 100+ languages up to 8k tokens."
+        verified_date: "2026-12-08"
+      - repo_id: "Qwen/Qwen3-Embedding-0.6B"
+        size: "0.6B"
+        license: "Apache-2.0"
+        why: "Compact, high-scoring multilingual embedding candidate that stays lightweight to host."
+        verified_date: "2026-12-08"
+      - repo_id: "google/embeddinggemma-2"
+        size: "Compact encoder"
+        license: "Apache-2.0"
+        why: "Apache-2.0 successor in the EmbeddingGemma line for fast local or CPU indexing."
+        verified_date: "2026-12-08"
+    glam_resources: []
+    watch_outs: "Pure semantic search is bad at exact identifiers (shelfmarks, call numbers, rare personal names). Always combine embeddings with keyword/BM25 search rather than replacing catalogue search."
+    agent_training_hint: "Rarely needs custom training at MVP stage — focus agent time on writing a small retrieval benchmark (20–50 real reference queries + expected catalogue records) so you can compare 2–3 off-the-shelf embedders and hybrid BM25 weights empirically."
+    book_chapter:
+      label: "Semantic Search"
+      path: "../patterns/semantic-search.qmd"
+
+  - id: audio-transcription
+    title: "Audio & Oral History Transcription"
+    modality: "Audio"
+    hf_task_slugs:
+      - automatic-speech-recognition
+    summary: "Transcribe oral histories, lectures, radio broadcasts, and AV holdings with word-level timestamps so audio collections become searchable."
+    glam_use_cases:
+      - "Creating searchable draft transcripts and subtitles (.srt) for oral history interviews."
+      - "Generating time-aligned transcripts to help archivists index long uncatalogued AV tapes."
+      - "Running batch transcription on-premise for restricted or sensitive recordings that cannot leave institutional networks."
+    recommended_models:
+      - repo_id: "CohereLabs/cohere-transcribe-2.0"
+        size: "2.15B"
+        license: "Apache-2.0"
+        why: "Strong multilingual ASR with word-level timestamps and clean/verbatim modes; holds up better than tiny models on noisy archival audio."
+        verified_date: "2026-12-08"
+      - repo_id: "openai/whisper-large-v3-turbo"
+        size: "809M"
+        license: "MIT"
+        why: "Broad language coverage (~99 languages), fast inference, and mature local/CPU ecosystem (whisper.cpp, faster-whisper)."
+        verified_date: "2026-12-08"
+      - repo_id: "CohereLabs/cohere-transcribe-2.0-nano"
+        size: "456M"
+        license: "Apache-2.0"
+        why: "Very fast lightweight candidate for clean speech recordings (test carefully on noisy archival tape before choosing over the 2B tier)."
+        verified_date: "2026-12-08"
+    glam_resources: []
+    watch_outs: "Tiny ASR models can silently skip long stretches of noisy historical recordings (tape hiss, static, distant microphones). Always spot-check the opening and noisiest sections of real archival audio, and treat transcripts as discovery aids unless human-proofread."
+    agent_training_hint: "Start by having a coding agent run 2–3 open ASR models on 5–10 minutes of your noisiest real recordings and compare word error rate + skipped openings. Only consider LoRA fine-tuning if you have strong regional accents or specialist terminology and several hours of verified transcripts."
+    book_chapter: null

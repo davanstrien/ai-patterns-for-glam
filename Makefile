@@ -1,4 +1,4 @@
-.PHONY: help render preview publish pdf clean
+.PHONY: help render preview publish pdf tasks clean
 
 # Configuration
 SPACE_ID := davanstrien/ai-patterns-for-glam
@@ -9,6 +9,7 @@ help:
 	@echo "Available commands:"
 	@echo "  make render     - Render the book locally"
 	@echo "  make preview    - Render and preview in browser"
+	@echo "  make tasks      - Regenerate tasks/glam-tasks.qmd from tasks/glam-tasks.yml"
 	@echo "  make pdf        - Build an accessible tagged PDF snapshot from the live book"
 	@echo "  make publish    - Render and upload to Hugging Face Space"
 	@echo "  make clean      - Remove rendered files"
@@ -46,3 +47,7 @@ clean:
 pdf:
 	@echo "📄 Building accessible tagged PDF snapshot..."
 	node scripts/build_pdf.mjs
+
+tasks:
+	@echo "🗂️  Regenerating tasks/glam-tasks.qmd from tasks/glam-tasks.yml..."
+	uv run scripts/build_tasks_qmd.py

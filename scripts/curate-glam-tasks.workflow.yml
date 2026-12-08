@@ -1,0 +1,61 @@
+# Draft scheduled workflow — copy to .github/workflows/curate-glam-tasks.yml
+# once HF_TOKEN (fine-grained token with Inference Providers permission) is
+# configured in repository secrets.
+name: Curate GLAM Tasks Catalogue
+
+on:
+  schedule:
+    # Monthly on the 1st at 08:00 UTC
+    - cron: "0 8 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  curate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install uv and hf CLI
+        run: |
+          curl -LsSf https://astral.sh/uv/install.sh | sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          "$HOME/.local/bin/uv" tool install huggingface_hub
+
+      - name: Install Pi coding agent
+        run: npm install -g @mariozechner/pi-coding-agent
+
+      - name: Run curation pass against tasks/glam-tasks.yml
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          PROMPT="$(cat scripts/curate_tasks_prompt.md)"
+          pi -p "$PROMPT" --mode json > /tmp/curate-log.jsonl
+
+      - name: Verify generated QMD is in sync
+        run: uv run scripts/build_tasks_qmd.py --check
+
+      - name: Open draft PR if changes were made
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet tasks/glam-tasks.yml tasks/glam-tasks.qmd; then
+            echo "No changes proposed; skipping PR."
+            exit 0
+          fi
+          BRANCH="curate/glam-tasks-$(date +%Y-%m-%d)"
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add tasks/glam-tasks.yml tasks/glam-tasks.qmd
+          git commit -m "chore(tasks): refresh GLAM tasks catalogue ($(date +%Y-%m-%d))"
+          git push -u origin "$BRANCH"
+          gh pr create --draft \
+            --base main \
+            --head "$BRANCH" \
+            --title "Refresh AI Tasks for GLAM catalogue ($(date +%Y-%m-%d))" \
+            --body "Automated monthly check of \`tasks/glam-tasks.yml\` against live Hugging Face Hub metadata. Review diff before merging."
