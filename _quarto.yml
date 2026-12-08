@@ -21,6 +21,8 @@ book:
   repo-url: https://github.com/davanstrien/ai-patterns-for-glam
   repo-branch: main
   repo-actions: [edit, issue]
+  page-footer:
+    center: "Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)"
   chapters:
     - index.qmd
     - intro.qmd

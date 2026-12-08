@@ -15,3 +15,7 @@ If you work with large collections of text, images, or records and want to use A
 ### About the Author
 
 Daniel van Strien is a Machine Learning Librarian at [Hugging Face](https://huggingface.co/), where he focuses on datasets and building bridges between machine learning and the cultural heritage sector. Before moving into ML, he worked as a librarian and digital curator at the [British Library](https://www.bl.uk/) and other institutions. This combination of library practice and machine learning informs the approach taken in this book: practical, sustainable, and grounded in the realities of working with collections at scale.
+
+### Licence
+
+This book is licensed under a [Creative Commons Attribution 4.0 International licence (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). You are free to share and adapt it for any purpose, as long as you give appropriate credit.
